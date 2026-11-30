@@ -34,7 +34,7 @@ export default function Posts({ posts, loading, getPosts }) {
           <div className="  gap-2 p-2 grid grid-cols-[repeat(auto-fit,minmax(350px,1fr))] ">
             {posts.map((post) => {
               return (
-               <div  className="bg-gray-200 backdrop-blur-xl rounded-lg p-4 ">
+               <div key={post.id} className="bg-gray-200 backdrop-blur-xl rounded-lg p-4 ">
                  <div>
                     <img
                       src={`http://localhost:8000${post.author?.image_path}`}

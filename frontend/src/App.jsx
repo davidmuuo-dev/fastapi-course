@@ -12,6 +12,7 @@ import Register from "./Components/Register.jsx";
 import Login from "./Components/Login.jsx";
 import { useCurrentUser } from "./UserContext.jsx";
 import mainApi from "./APIs.jsx";
+import UserAccount from "./Components/UserAccount.jsx";
 function App() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -32,6 +33,7 @@ function App() {
   const [stateMessage, setStateMessage] = useState("");
   const [messageStatus, setMessageStatus] = useState("");
   const [statusText, setStatusText] = useState("");
+  const [deleteModal, setDeleteModal] = useState(false);
   const handleOpenNewPostForm = () => {
     setnewPostModalOpen(true);
   };
@@ -40,7 +42,7 @@ function App() {
     fetchUser();
   }, [fetchUser]);
   return (
-    <div className="min-h-screen relative min-w-screen bg-slate-950">
+    <div className="min-h-screen relative min-w-screen  bg-slate-950">
       <RequestMessage
         state={state}
         stateMessage={stateMessage}
@@ -48,6 +50,7 @@ function App() {
         setOpenMessageModal={setOpenMessageModal}
         messageStatus={messageStatus}
         statusText={statusText}
+        deleteModal={deleteModal}
       />
       <NewPost
         setMessageStatus={setMessageStatus}
@@ -131,6 +134,17 @@ function App() {
             />
           }
         ></Route>
+        <Route
+          path="/account"
+          element={
+            <UserAccount
+              setOpenMessageModal={setOpenMessageModal}
+              setState={setState}
+              setStateMessage={setStateMessage}
+              setDeleteModal={setDeleteModal}
+            />
+          }
+        />
       </Routes>
     </div>
   );

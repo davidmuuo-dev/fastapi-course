@@ -21,7 +21,6 @@ export default function Login({
       const response = await mainApi.post("/users/token", form_data);
       if (response.status == 200) {
         localStorage.setItem("access_token", response.data.access_token);
-        console.log(response);
         setStateMessage(`Logged in Succesfully`);
         setMessageStatus(response.status);
         setStatusText(response.statusText);

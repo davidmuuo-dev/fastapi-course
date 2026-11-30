@@ -2,9 +2,11 @@ import { useEffect } from "react";
 import { useCurrentUser } from "../UserContext.jsx";
 import Button from "./Button.jsx";
 import logo1 from "../assets/logo1.jpg";
+import { useNavigate } from "react-router";
 
 export default function Header({ onClick }) {
   const { currentUser, fetchUser, logout } = useCurrentUser();
+  const navigate = useNavigate()
   useEffect(() => {
     fetchUser();
   }, [fetchUser]);
@@ -15,7 +17,23 @@ export default function Header({ onClick }) {
       <div className="flex gap-2 p-1">
         {currentUser ? (
           <>
-            <p className="text-gray-300">{currentUser.email}</p>
+          <Button
+              onClick={() => {
+                navigate("/");
+              }}
+              className="bg-gray-600 text-gray-100 px-5 py-1"
+            >
+              Home
+            </Button>
+            <Button onClick={()=> navigate("/account")} className="text-gray-300 bg-gray-800 p-2">{currentUser.email}</Button>
+            
+
+            <Button
+              onClick={onClick}
+              className="border-2 border-gray-900 bg-gray-800 backdrop-blur-2xl text-gray-100 px-5 py-1"
+            >
+              New Post
+            </Button>
             <Button
               onClick={() => {
                 logout();
@@ -24,16 +42,17 @@ export default function Header({ onClick }) {
             >
               Logout
             </Button>
-
-            <Button
-              onClick={onClick}
-              className="border-2 border-gray-900 bg-gray-800 backdrop-blur-2xl text-gray-100 px-5 py-1"
-            >
-              New Post
-            </Button>
           </>
         ) : (
           <div className="flex gap-2">
+            <Button
+              onClick={() => {
+                navigate("/");
+              }}
+              className="bg-gray-600 text-gray-100 px-5 py-1"
+            >
+              Home
+            </Button>
             <Button
               onClick={() => (window.location = "/register")}
               className="border-2 border-gray-900 bg-gray-500 backdrop-blur-2xl text-gray-900 px-5 py-1"
