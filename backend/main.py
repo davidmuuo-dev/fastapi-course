@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from database import Base, engine
 from fastapi import FastAPI
@@ -6,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from routers import posts, users
 
-
+BASE_DIR = Path(__file__).resolve().parent
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     async with engine.begin() as conn:
@@ -27,4 +28,5 @@ app.add_middleware(
 )
 app.include_router(users.router, prefix="/users", tags=["USERS"])
 app.include_router(posts.router, prefix="/posts", tags=["POSTS"])
-app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/media", StaticFiles(directory=BASE_DIR / "media"), name="media")
+app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")

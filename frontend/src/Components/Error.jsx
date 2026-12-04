@@ -5,7 +5,7 @@ export default function Error({ status_code = "Error", status, message }) {
     }
 
     return (
-        <main className="rounded-sm border mt-3 m-auto w-[95%] shadow-2xl shadow-black/50 max-w-160   border-red-200">
+        <main className="rounded-sm border mt-3 m-auto w-[95%] shadow-2xl shadow-black/50 max-w-160 text-gray-50  border-red-200">
             <h1 className="bg-red-100 font-medium text-red-700 p-1 ">
                 {status_code}
             </h1>

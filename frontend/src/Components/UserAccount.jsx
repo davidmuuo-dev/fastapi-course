@@ -1,8 +1,8 @@
-import { useEffect } from "react";
-import logo from "../assets/logo1.jpg";
+import { useEffect,useState } from "react";
 import { useCurrentUser } from "../UserContext";
 import Button from "./Button";
 import { useNavigate } from "react-router";
+import mainApi from "../APIs";
 export default function UserAccount({
   setOpenMessageModal,
   setState,
@@ -22,11 +22,53 @@ export default function UserAccount({
     setDeleteModal(true);
   };
   const navigate = useNavigate();
+  const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState(null);
+  
   const { fetchUser, currentUser, logout } = useCurrentUser();
 
   useEffect(() => {
     fetchUser();
   }, [fetchUser]);
+
+  const handleUpload = async () => {
+    const token = localStorage.getItem("access_token")
+    if (!token){
+      navigate("/login")
+      return
+    }
+    const formData = new FormData()
+    formData.append("file",file)
+    try{
+      const response = await mainApi.patch(`/users/${currentUser.id}/picture`,formData)
+      if (response.status === 401){
+        navigate("/login")
+      }
+      if(response.status == 403){
+        console.log("You are not authorized to edit this profile picture.")
+      }
+      setPreview(response.data.image_path)
+      setFile(null)
+      setStateMessage(`Profile picture uploaded successfully in Succesfully`);
+        setMessageStatus(response.status);
+        setStatusText(response.statusText);
+        setOpenMessageModal(true);
+        setState("success");
+    }catch(error){
+      console.log(error)
+    }
+    
+  };
+  const handleFileChange = (e) => {
+    const selectedFile = e.target.files?.[0];
+    if (!selectedFile) return;
+
+    // Optional: delete the previous preview from memory if they pick a new image
+    if (preview) URL.revokeObjectURL(preview);
+
+    setFile(selectedFile);
+    setPreview(URL.createObjectURL(selectedFile));
+  }
   return (
     <>
       {!currentUser ? (
@@ -58,7 +100,7 @@ export default function UserAccount({
             </p>
             <div className="flex items-center gap-2 text-white mt-2">
               <img
-                src={logo}
+              src={`http://localhost:8000${currentUser?.image_path}`}
                 alt="User Profile"
                 className="size-20 rounded-full"
               />
@@ -98,15 +140,22 @@ export default function UserAccount({
           </form>
 
           {/*Upload  profile picture */}
-          <form className="my-7 p-5 bg-slate-500/40 rounded-2xl">
+          <form onSubmit={handleUpload} className="my-7 p-5 bg-slate-500/40 rounded-2xl">
             <p className="text-2xl font-semibold text-white my-2">
               Profile Picture
             </p>
+            <div className={preview ? "size-50 rounded-full m-2  object-cover" : "size-50 rounded-full m-2 hidden object-cover"}>
+              <img src={preview} alt="img" className="size-full rounded-full" />
+            </div>
             <input
               type="file"
               name="profile-pic"
+              accept="image/*"
+              onChange={handleFileChange}
               className="ml-3 block w-[70%] text-sm text-slate-50 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer bg-gray-700 rounded-md"
             />
+            
+            <Button className="px-4 py-2 ml-3 mt-4 bg-sky-500" type="submit">Upload</Button>
           </form>
 
           {/*Change password */}

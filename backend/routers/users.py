@@ -212,25 +212,31 @@ async def upload_profile_image(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="You are not authorized to upload this profile picture.",
         )
+
     content = await file.read()
     if len(content) > settings.max_upload_size_bytes:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"File is too large. Maximum size is {settings.max_upload_size_bytes // (1024 * 1024)}MB",
         )
+
     try:
-        new_filename = await run_in_threadpool(process_profile_image(content))
-    except UnidentifiedImageError as err:
+        new_filename = await run_in_threadpool(process_profile_image, content)
+    except ValueError as err:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Invalid image file. Please upload a valid image file. (JPEG,PNG,GIF,WEbP).",
+            detail="Invalid image file. Please upload a valid image (JPEG, PNG, GIF, WebP).",
         ) from err
+
     old_filename = current_user.image_file
     current_user.image_file = new_filename
     await db.commit()
     await db.refresh(current_user)
+
     if old_filename:
         delete_profile_image(old_filename)
+
+    return current_user
 
 
 @router.delete("/{user_id}/picture", response_model=UserPrivate)
