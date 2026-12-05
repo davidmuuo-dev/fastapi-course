@@ -245,7 +245,7 @@ async def delete_user_picture(
     current_user: currentUser,
     db: Annotated[AsyncSession, Depends(get_db)],
 ):
-    if current_user != user_id:
+    if current_user.id != user_id:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="You are not authorized to delete this user's picture.",

@@ -1,4 +1,4 @@
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import { useCurrentUser } from "../UserContext";
 import Button from "./Button";
 import { useNavigate } from "react-router";
@@ -24,7 +24,6 @@ export default function UserAccount({
   const navigate = useNavigate();
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
-  
   const { fetchUser, currentUser, logout } = useCurrentUser();
 
   useEffect(() => {
@@ -32,32 +31,34 @@ export default function UserAccount({
   }, [fetchUser]);
 
   const handleUpload = async () => {
-    const token = localStorage.getItem("access_token")
-    if (!token){
-      navigate("/login")
-      return
+    const token = localStorage.getItem("access_token");
+    if (!token) {
+      navigate("/login");
+      return;
     }
-    const formData = new FormData()
-    formData.append("file",file)
-    try{
-      const response = await mainApi.patch(`/users/${currentUser.id}/picture`,formData)
-      if (response.status === 401){
-        navigate("/login")
+    const formData = new FormData();
+    formData.append("file", file);
+    try {
+      const response = await mainApi.patch(
+        `/users/${currentUser.id}/picture`,
+        formData,
+      );
+      if (response.status === 401) {
+        navigate("/login");
       }
-      if(response.status == 403){
-        console.log("You are not authorized to edit this profile picture.")
+      if (response.status == 403) {
+        console.log("You are not authorized to edit this profile picture.");
       }
-      setPreview(response.data.image_path)
-      setFile(null)
+      setPreview(response.data.image_path);
+      setFile(null);
       setStateMessage(`Profile picture uploaded successfully in Succesfully`);
-        setMessageStatus(response.status);
-        setStatusText(response.statusText);
-        setOpenMessageModal(true);
-        setState("success");
-    }catch(error){
-      console.log(error)
+      setMessageStatus(response.status);
+      setStatusText(response.statusText);
+      setOpenMessageModal(true);
+      setState("success");
+    } catch (error) {
+      console.log(error);
     }
-    
   };
   const handleFileChange = (e) => {
     const selectedFile = e.target.files?.[0];
@@ -68,6 +69,35 @@ export default function UserAccount({
 
     setFile(selectedFile);
     setPreview(URL.createObjectURL(selectedFile));
+  };
+
+  const handleUpdateUser = async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const userData = Object.fromEntries(formData.entries());
+
+    try {
+      const response = mainApi.patch(`/users/${currentUser.id}`, userData);
+      if (response.status == 401 | response.status == 403){
+        navigate("/login")
+      }
+      fetchUser();
+    } catch (error) {
+      console.log(error.response?.data);
+    }
+
+
+  };
+
+  const handleDeletePicture = async () => {
+    try {
+      const response = mainApi.delete(`/users/${currentUser.id}/picture`)
+      fetchUser()
+      
+      console.log(response)
+    } catch (error) {
+      console.log(error)
+    }
   }
   return (
     <>
@@ -100,7 +130,7 @@ export default function UserAccount({
             </p>
             <div className="flex items-center gap-2 text-white mt-2">
               <img
-              src={`http://localhost:8000${currentUser?.image_path}`}
+                src={`http://localhost:8000${currentUser?.image_path}`}
                 alt="User Profile"
                 className="size-20 rounded-full"
               />
@@ -112,7 +142,10 @@ export default function UserAccount({
           </div>
 
           {/*Update profile */}
-          <form className="my-7 p-5 bg-slate-500/40 rounded-2xl ">
+          <form
+            className="my-7 p-5 bg-slate-500/40 rounded-2xl "
+            onSubmit={handleUpdateUser}
+          >
             <p className="text-2xl font-semibold text-white">Update Profile</p>
             <div className="flex flex-col gap-3 mt-2 w-full md:max-w-[90%] text-white ml-3">
               <label htmlFor="username" className="text-lg my-2 font-medium">
@@ -140,11 +173,20 @@ export default function UserAccount({
           </form>
 
           {/*Upload  profile picture */}
-          <form onSubmit={handleUpload} className="my-7 p-5 bg-slate-500/40 rounded-2xl">
+          <form
+            onSubmit={handleUpload}
+            className="my-7 p-5 bg-slate-500/40 rounded-2xl"
+          >
             <p className="text-2xl font-semibold text-white my-2">
               Profile Picture
             </p>
-            <div className={preview ? "size-50 rounded-full m-2  object-cover" : "size-50 rounded-full m-2 hidden object-cover"}>
+            <div
+              className={
+                preview
+                  ? "size-50 rounded-full m-2  object-cover"
+                  : "size-50 rounded-full m-2 hidden object-cover"
+              }
+            >
               <img src={preview} alt="img" className="size-full rounded-full" />
             </div>
             <input
@@ -154,8 +196,19 @@ export default function UserAccount({
               onChange={handleFileChange}
               className="ml-3 block w-[70%] text-sm text-slate-50 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer bg-gray-700 rounded-md"
             />
-            
-            <Button className="px-4 py-2 ml-3 mt-4 bg-sky-500" type="submit">Upload</Button>
+
+            <div className="flex gap-5">
+              <Button className="px-4 py-2 ml-3 mt-4 bg-sky-500" type="submit">
+                Upload
+              </Button>
+              <Button
+                className="px-4 py-2 ml-3 mt-4 bg-sky-200 border-2 text-gray-800"
+                type="button"
+                onClick={handleDeletePicture}
+              >
+                Delete Picture
+              </Button>
+            </div>
           </form>
 
           {/*Change password */}
