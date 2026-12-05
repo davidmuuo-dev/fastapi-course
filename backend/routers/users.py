@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import timedelta  # noqa: EXE002
 from typing import Annotated
 
 import models
@@ -14,7 +14,6 @@ from database import get_db
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, status
 from fastapi.security import OAuth2PasswordRequestForm
 from image_utils import delete_profile_image, process_profile_image
-from PIL import UnidentifiedImageError
 from schemas import PostResponse, Token, UserCreate, UserPrivate, UserPublic, UserUpdate
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession

@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime  # noqa: EXE002
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
