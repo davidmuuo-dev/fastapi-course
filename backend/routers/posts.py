@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated  # noqa: EXE002
 
 import models
 from auth import currentUser
@@ -55,6 +55,7 @@ async def create_post(post: PostCreate, current_user:currentUser, db: Annotated[
         .options(selectinload(models.Post.author))
         .where(models.Post.id == new_post.id)
     )
+
 
     new_post = result.scalars().first()
     return new_post

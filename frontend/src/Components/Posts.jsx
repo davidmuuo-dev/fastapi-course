@@ -1,7 +1,13 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
-
+import { BiDislike } from "react-icons/bi";
+import { BiLike } from "react-icons/bi";
+import { BiSolidLike } from "react-icons/bi";
+import { BiCommentAdd } from "react-icons/bi";
+import { BiSolidDislike } from "react-icons/bi";
 export default function Posts({ posts, loading, getPosts }) {
+  const [like,setLike] = useState(true)
+  const [dislike,setDisLike] = useState(false)
   useEffect(() => {
     getPosts();
   }, [getPosts]);
@@ -34,43 +40,54 @@ export default function Posts({ posts, loading, getPosts }) {
           <div className="  gap-2 p-2 grid grid-cols-[repeat(auto-fit,minmax(350px,1fr))] ">
             {posts.map((post) => {
               return (
-               <div key={post.id} className="bg-gray-200 backdrop-blur-xl rounded-lg p-4 ">
-                 <div>
+                <div
+                  key={post.id}
+                  className="bg-gray-200 backdrop-blur-xl rounded-lg p-4 flex gap-2"
+                >
+                  <div>
                     <img
                       src={`http://localhost:8000${post.author?.image_path}`}
                       alt={post.author?.username}
                       className="w-15 h-15 rounded-full object-cover"
                     />
                   </div>
-                <div
-                 
-                  key={post.id}
-                >
-                  
-                  <div className="flex justify-between">
-                    <div className="flex justify-baseline gap-0.5 flex-col">
-                      <Link to={`/posts/${post.id}`}>
-                        {" "}
-                        <p className="font-medium text-gray-900">
-                          {post.title}
+                  <div className="  w-[80%] " key={post.id}>
+                    <div className="flex justify-between ">
+                      <div className="flex justify-baseline gap-0.5 flex-col">
+                        <Link to={`/posts/${post.id}`}>
+                          {" "}
+                          <p className="font-medium text-gray-900">
+                            {post.title}
+                          </p>
+                        </Link>
+                      </div>
+                      <div className="flex flex-col items-end">
+                        <p className="text-xs text-gray-900">
+                          {new Date(post.date_posted).toLocaleDateString()}
                         </p>
-                      </Link>
+                        <p className="text-xs text-gray-900">
+                          {new Date(post.date_posted).toLocaleTimeString()}
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex flex-col items-end">
-                      <p className="text-xs text-gray-900">
-                        {new Date(post.date_posted).toLocaleDateString()}
-                      </p>
-                      <p className="text-xs text-gray-900">
-                        {new Date(post.date_posted).toLocaleTimeString()}
-                      </p>
+                    <div className="flex justify-between items-end w-full">
+                      <div>
+                        {" "}
+                        <p className="mt-2 text-sm line-clamp-1">
+                          {post.content}
+                        </p>
+                        <p className="text-xs text-gray-900 underline">
+                          {post.author.username}
+                        </p>
+                      </div>
+                      <div className="flex gap-3 items-center">
+                        <button type="button" onClick={() => setLike(prev => !prev)}>{like ? <BiSolidLike  className="text-xl font-bold"/> : <BiLike className="text-xl font-bold"/> }</button>
+                        <BiCommentAdd className="text-xl font-bold"/>
+                        <button type="button" onClick={() => setDisLike(prev => !prev)}>{dislike ? <BiSolidDislike  className="text-xl font-bold"/> : <BiDislike className="text-xl font-bold"/> }</button>
+                      </div>
                     </div>
                   </div>
-                  <p className="mt-2 text-sm line-clamp-1">{post.content}</p>
-                  <p className="text-xs text-gray-900 underline">
-                    {post.author.username}
-                  </p>
                 </div>
-               </div>
               );
             })}{" "}
           </div>

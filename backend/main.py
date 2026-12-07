@@ -1,7 +1,7 @@
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager  # noqa: EXE002
 from pathlib import Path
 
-from database import Base, engine
+from database import engine
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -10,8 +10,6 @@ from routers import posts, users
 BASE_DIR = Path(__file__).resolve().parent
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
     yield
     await engine.dispose()
 

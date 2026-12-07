@@ -1,0 +1,77 @@
+./env
+./venv
+./vscode
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+# Create a folder called .venv or venv in your project
+# and ignore it so you don't commit dependencies
+.venv/
+venv/
+ENV/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment Variables
+# NEVER commit secrets!
+.env
+.env.local
+.env.production
+
+# Database
+# If you use SQLite, ignore it. 
+# Since you use PostgreSQL, you don't have local DB files,
+# but if you ever export dumps:
+*.sql
+*.dump
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Docker
+# Optional: If you have docker-compose overrides for local dev
+docker-compose.override.yml
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Jupyter Notebook
+.ipynb_checkpoints
