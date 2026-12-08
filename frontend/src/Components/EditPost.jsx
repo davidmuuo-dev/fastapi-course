@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import mainApi from "../APIs";
 import { getError } from "./utils/getError";
+import { showSuccessMessage } from "./utils/showSuccessMessage";
+import { useNavigate } from "react-router";
 export default function EditPost({
   editPostModalOpen,
   setStateMessage,
@@ -8,40 +10,37 @@ export default function EditPost({
   setEditPostModalOpen,
   setOpenMessageModal,
   post,
-  setPost
+  setPost,
 }) {
-  const [title,setTitle] = useState(post.title)
-  const [content,setContent] = useState(post.content)
+  const [title, setTitle] = useState(post.title);
+  const [content, setContent] = useState(post.content);
   const newPost = useRef(null);
+  const navigate = useNavigate()
   async function handleSubmit(e) {
     e.preventDefault();
     const formData = new FormData(newPost.current);
     const postData = Object.fromEntries(formData.entries());
-    delete postData.post_id
-    
-
-    try { 
+    delete postData.post_id;
+    try {
       const response = await mainApi.patch(`/posts/${post.id}`, postData);
-      setStateMessage(`Post editted Succesfully`);
-      setState('success')
+      if(response.status === 401){
+        navigate('/login')
+      }
       setEditPostModalOpen(false);
-      setOpenMessageModal(true);
-      setPost(response.data)
-  
+      setPost(response.data);
+      showSuccessMessage("Post editted successfully","success")
     } catch (error) {
-     const errorMessage = getError(error)
+      const errorMessage = getError(error);
       setState("error");
-      setStateMessage(errorMessage)
+      setStateMessage(errorMessage);
       setEditPostModalOpen(false);
       setOpenMessageModal(true);
-
     }
   }
   const handleCloseNewPostForm = () => {
     setEditPostModalOpen(false);
   };
 
-  
   return (
     <>
       {" "}
@@ -51,9 +50,7 @@ export default function EditPost({
             open
             className="flex flex-col justify-center items-center w-[80%] m-auto md:max-w-180 rounded-lg border border-blue-500 p-2 mt-5 z-999 bg-gray-200 backdrop-blur-lg"
           >
-            <p className="font-bold underline text-gray-900/60">
-              Edit Post
-            </p>
+            <p className="font-bold underline text-gray-900/60">Edit Post</p>
             <form
               onSubmit={handleSubmit}
               ref={newPost}
@@ -70,7 +67,7 @@ export default function EditPost({
                 required
                 name="title"
                 value={title}
-                onChange={(e)=> setTitle(e.target.value)}
+                onChange={(e) => setTitle(e.target.value)}
                 placeholder="Post Title..."
                 className="outline-0 w-full bg-gray-500/20 rounded-md p-2"
               />
@@ -78,7 +75,7 @@ export default function EditPost({
                 required
                 name="content"
                 value={content}
-                onChange={(e)=> setContent(e.target.value)}
+                onChange={(e) => setContent(e.target.value)}
                 placeholder="Post Content..."
                 className="outline-0 w-full h-30 bg-gray-500/20 rounded-md p-2"
               ></textarea>

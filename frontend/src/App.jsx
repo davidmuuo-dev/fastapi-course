@@ -15,6 +15,7 @@ import mainApi from "./APIs.jsx";
 import UserAccount from "./Components/UserAccount.jsx";
 import ForgotPassword from "./Components/ForgotPassword.jsx";
 import ResetPassword from "./Components/ResetPassword.jsx";
+import { useSuccessContext } from "./Components/utils/SuccessMessageContext.jsx";
 function App() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -29,10 +30,8 @@ function App() {
     }
   }
   const [loginStatus, setLoginStatus] = useState(true);
-  const [openMessageModal, setOpenMessageModal] = useState(false);
+  const { openMessageModal, setOpenMessageModal,state, setState,stateMessage, setStateMessage } = useSuccessContext();
   const [newPostModalOpen, setnewPostModalOpen] = useState(false);
-  const [state, setState] = useState("error");
-  const [stateMessage, setStateMessage] = useState("");
   const [deleteModal, setDeleteModal] = useState(false);
   const handleOpenNewPostForm = () => {
     setnewPostModalOpen(true);

@@ -4,11 +4,14 @@ import "./index.css";
 import App from "./App.jsx";
 import { BrowserRouter } from "react-router";
 import { UserProvider } from "./UserContext";
+import { SuccessMessageProvider } from "./Components/utils/SuccessMessageContext.jsx";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
       <UserProvider>
-        <App />
+        <SuccessMessageProvider>
+          <App />
+        </SuccessMessageProvider>
       </UserProvider>
     </BrowserRouter>
   </StrictMode>,
