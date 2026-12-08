@@ -37,7 +37,7 @@ export default function Posts({ posts, loading, getPosts }) {
             </svg>
           </div>
         ) : (
-          <div className="  gap-2 p-2 grid grid-cols-[repeat(auto-fit,minmax(350px,1fr))] ">
+          <div className="  gap-2 p-2 grid grid-cols-[repeat(auto-fit,minmax(600px,1fr))] ">
             {posts.map((post) => {
               return (
                 <div
@@ -51,7 +51,7 @@ export default function Posts({ posts, loading, getPosts }) {
                       className="w-15 h-15 rounded-full object-cover"
                     />
                   </div>
-                  <div className="  w-[80%] " key={post.id}>
+                  <div className="  grow md:max-w-[80%] max-w-[89%] " key={post.id}>
                     <div className="flex justify-between ">
                       <div className="flex justify-baseline gap-0.5 flex-col">
                         <Link to={`/posts/${post.id}`}>

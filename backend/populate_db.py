@@ -6,9 +6,8 @@ import httpx
 from sqlalchemy import delete, select, update
 
 import models
-from config import settings
 from database import AsyncSessionLocal, engine
-from image_utils import _get_s3_client
+from image_utils import PROFILE_PICS_DIR
 from main import app
 
 POPULATE_IMAGES_DIR = Path("populate_images")
@@ -235,24 +234,15 @@ POST_44 = {
 
 
 async def clear_existing_data() -> None:
-    # Delete profile pictures from S3 (need DB records to know which files)
-    async with AsyncSessionLocal() as db:
-        result = await db.execute(
-            select(models.User.image_file).where(models.User.image_file.is_not(None)),
-        )
-        filenames = result.scalars().all()
-
-    if filenames:
-        s3 = _get_s3_client()
-        s3.delete_objects(
-            Bucket=settings.s3_bucket_name,
-            Delete={"Objects": [{"Key": f"profile_pics/{f}"} for f in filenames]},
-        )
-        print(f"Deleted {len(filenames)} images from S3")
+    # Delete profile pictures from local storage
+    if PROFILE_PICS_DIR.exists():
+        for file in PROFILE_PICS_DIR.iterdir():
+            if file.is_file() and file.name != ".gitkeep":
+                file.unlink()
+        print(f"Deleted profile pictures from {PROFILE_PICS_DIR}")
 
     # Clear database tables (order respects foreign keys)
     async with AsyncSessionLocal() as db:
-        await db.execute(delete(models.PasswordResetToken))
         await db.execute(delete(models.Post))
         await db.execute(delete(models.User))
         await db.commit()
@@ -298,7 +288,7 @@ async def populate() -> None:
         transport=transport,
         base_url="http://localhost",
     ) as client:
-        # Clear existing data (S3 images first, then database)
+        # Clear existing data (local images first, then database)
         await clear_existing_data()
 
         users: list[dict] = []
@@ -306,7 +296,7 @@ async def populate() -> None:
         print(f"\nCreating {len(USERS)} users...")
         for user_data in USERS:
             response = await client.post(
-                "/api/users",
+                "/users",
                 json={
                     "username": user_data["username"],
                     "email": user_data["email"],
@@ -318,7 +308,7 @@ async def populate() -> None:
             print(f"  Created: {user['username']}")
 
             response = await client.post(
-                "/api/users/token",
+                "/users/token",
                 data={
                     "username": user_data["email"],
                     "password": user_data["password"],
@@ -331,7 +321,7 @@ async def populate() -> None:
                 image_path = POPULATE_IMAGES_DIR / image_name
                 if image_path.exists():
                     response = await client.patch(
-                        f"/api/users/{user['id']}/picture",
+                        f"/users/{user['id']}/picture",
                         files={
                             "file": (
                                 image_name,
@@ -352,7 +342,7 @@ async def populate() -> None:
 
         # First create POST_44 (will become oldest after date update)
         response = await client.post(
-            "/api/posts",
+            "/posts",
             json={"title": POST_44["title"], "content": POST_44["content"]},
             headers={"Authorization": f"Bearer {users[0]['token']}"},
         )
@@ -363,7 +353,7 @@ async def populate() -> None:
         for i, post_data in enumerate(reversed(POSTS)):
             user = users[i % len(users)]
             response = await client.post(
-                "/api/posts",
+                "/posts",
                 json={
                     "title": post_data["title"],
                     "content": post_data["content"],
@@ -386,7 +376,7 @@ async def populate() -> None:
     print("\nDone!")
     print(f"  {len(USERS)} users")
     print(f"  {len(POSTS) + 1} posts")
-    print("  Profile pictures uploaded to S3")
+    print("  Profile pictures saved locally")
 
 
 if __name__ == "__main__":

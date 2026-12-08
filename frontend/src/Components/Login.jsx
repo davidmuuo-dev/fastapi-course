@@ -88,6 +88,12 @@ export default function Login({
               Register
             </Link>{" "}
           </p>
+          <p className="text-gray-100">
+            Forgot Password?{" "}
+            <Link className="underline text-blue-500" to="/forgot-password">
+              Reset Password
+            </Link>{" "}
+          </p>
         </form>
       </div>
     </>

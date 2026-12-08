@@ -16,7 +16,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-origins = ["http://localhost:5173"]
+origins = ["http://localhost:5173",'http://127.0.0.1:8000']
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
