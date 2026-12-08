@@ -31,10 +31,8 @@ function App() {
   const [loginStatus, setLoginStatus] = useState(true);
   const [openMessageModal, setOpenMessageModal] = useState(false);
   const [newPostModalOpen, setnewPostModalOpen] = useState(false);
-  const [state, setState] = useState("Success");
+  const [state, setState] = useState("error");
   const [stateMessage, setStateMessage] = useState("");
-  const [messageStatus, setMessageStatus] = useState("");
-  const [statusText, setStatusText] = useState("");
   const [deleteModal, setDeleteModal] = useState(false);
   const handleOpenNewPostForm = () => {
     setnewPostModalOpen(true);
@@ -50,13 +48,9 @@ function App() {
         stateMessage={stateMessage}
         openMessageModal={openMessageModal}
         setOpenMessageModal={setOpenMessageModal}
-        messageStatus={messageStatus}
-        statusText={statusText}
         deleteModal={deleteModal}
       />
       <NewPost
-        setMessageStatus={setMessageStatus}
-        setStatusText={setStatusText}
         newPostModalOpen={newPostModalOpen}
         setnewPostModalOpen={setnewPostModalOpen}
         setStateMessage={setStateMessage}
@@ -102,9 +96,7 @@ function App() {
             <Register
               setState={setState}
               setOpenMessageModal={setOpenMessageModal}
-              setStatusText={setStatusText}
               setStateMessage={setStateMessage}
-              setMessageStatus={setMessageStatus}
             />
           }
         ></Route>
@@ -115,8 +107,6 @@ function App() {
               setOpenMessageModal={setOpenMessageModal}
               setState={setState}
               setStateMessage={setStateMessage}
-              setMessageStatus={setMessageStatus}
-              setStatusText={setStatusText}
             />
           }
         ></Route>
@@ -131,13 +121,11 @@ function App() {
               setStateMessage={setStateMessage}
               setState={setState}
               setOpenMessageModal={setOpenMessageModal}
-              setMessageStatus={setMessageStatus}
-              setStatusText={setStatusText}
             />
           }
         ></Route>
-        <Route path="/forgot-password" element={<ForgotPassword/>}/>
-        <Route path="/reset-password" element={<ResetPassword/>}/>
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route
           path="/account"
           element={

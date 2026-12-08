@@ -19,7 +19,7 @@ export default function Error({ status_code = "Error", status, message }) {
             <div className="mt-5 flex justify-end">
                 <Button
                     onClick={handleBack}
-                    className="px-5 py-1 text-black font-bold "
+                    className="px-5 py-1 text-white font-bold "
                 >
                     Back
                 </Button>

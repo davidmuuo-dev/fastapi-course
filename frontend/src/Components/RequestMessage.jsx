@@ -1,14 +1,13 @@
 import { useNavigate } from "react-router";
 import mainApi from "../APIs.jsx";
 import { useCurrentUser } from "../UserContext.jsx";
+import { MdOutlineCancel } from "react-icons/md";
 import Button from "./Button.jsx";
 export default function RequestMessage({
   state,
   stateMessage,
   openMessageModal,
   setOpenMessageModal,
-  messageStatus,
-  statusText,
   deleteModal,
 }) {
   const { currentUser } = useCurrentUser();
@@ -33,32 +32,28 @@ export default function RequestMessage({
       {openMessageModal && (
         <dialog
           open
-          className=" w-[75%] md:max-w-150 m-auto rounded-sm border border-blue-500  mt-0.4 z-999 bg-gray-200 backdrop-blur-lg absolute  left-0 top-0"
+          className=" w-[75%] md:max-w-150 m-auto rounded-sm   mt-0.4 z-999 bg-gray-200 backdrop-blur-lg absolute  left-0 top-0"
         >
           <div
             className={
               state === "error"
-                ? "text-lg w-full bg-red-200 border-b-2 border-red-600 rounded-y-sm flex justify-between p-1.5 "
-                : "text-xs w-full bg-green-200 border-b-2 border-green-600 rounded-sm  flex justify-between p-1.5"
+                ? "text-lg w-full bg-red-200 border-b-2 border-red-600 rounded-y-sm flex justify-between items-center p-1 "
+                : "text-xs w-full bg-green-100 border-b-2 border-green-600 rounded-sm  flex justify-between p-1 items-center"
             }
           >
-            <p>{state === "error" ? "Error Message" : "Success Message"}</p>
-            <div className="flex gap-2">
-              <p>{messageStatus}</p>
-              <p>{statusText}</p>
-            </div>
+            <p className="md:text-2xl text-lg font-bold font-sans text-gray-900">{state === "error" ? "Error Message" : "Success Message"}</p>
+            <Button
+              onClick={handleCloseModal}
+              className="px-5 py-1 flex justify-center items-center text-gray-7 font-bold"
+            >
+              <MdOutlineCancel className="md:text-2xl text-lg m-auto"/>
+            </Button>
           </div>
-          <p className="text-xl font-bold font-sans text-gray-900">
+          <p className="md:text-2xl text-lg font-medium md:pt-5 pt-2  md:pb-3 font-sans text-gray-900">
             {stateMessage}
           </p>
           <div className="w-full flex justify-between p-2">
             {" "}
-            <Button
-              onClick={handleCloseModal}
-              className="px-5 py-1 text-gray-7mt-300 font-bold  "
-            >
-              Close
-            </Button>
             {deleteModal && (
               <Button
                 onClick={handleDeleteUser}

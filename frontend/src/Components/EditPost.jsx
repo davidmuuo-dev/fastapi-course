@@ -1,15 +1,14 @@
 import { useRef, useState } from "react";
 import mainApi from "../APIs";
-
+import { getError } from "./utils/getError";
 export default function EditPost({
   editPostModalOpen,
   setStateMessage,
   setState,
   setEditPostModalOpen,
   setOpenMessageModal,
-  setMessageStatus,
-  setStatusText,
-  post
+  post,
+  setPost
 }) {
   const [title,setTitle] = useState(post.title)
   const [content,setContent] = useState(post.content)
@@ -21,46 +20,21 @@ export default function EditPost({
     delete postData.post_id
     
 
-    try {
+    try { 
       const response = await mainApi.patch(`/posts/${post.id}`, postData);
       setStateMessage(`Post editted Succesfully`);
-      setMessageStatus(response.status);
-      setStatusText(response.statusText);
+      setState('success')
       setEditPostModalOpen(false);
       setOpenMessageModal(true);
-      console.log(response);
+      setPost(response.data)
+  
     } catch (error) {
-      if (error.response) {
-        const detail = error.response.data?.detail;
-
-        let message;
-
-        if (typeof detail === "string") {
-          message = detail;
-        } else if (Array.isArray(detail)) {
-          message = detail.map((err) => err.msg).join(", ");
-        } else {
-          message = "Something went wrong";
-        }
-
-        setStateMessage(message);
-        setMessageStatus(error.response.status);
-        setStatusText(error.response.statusText);
-      } else if (error.request) {
-        setStateMessage("Server is not responding");
-        setMessageStatus(null);
-        setStatusText("Network Error");
-      } else {
-        setStateMessage(error.message || "Something went wrong");
-        setMessageStatus(null);
-        setStatusText("Request Error");
-      }
-
+     const errorMessage = getError(error)
       setState("error");
+      setStateMessage(errorMessage)
       setEditPostModalOpen(false);
       setOpenMessageModal(true);
 
-      console.log(error.response || error.request || error.message);
     }
   }
   const handleCloseNewPostForm = () => {

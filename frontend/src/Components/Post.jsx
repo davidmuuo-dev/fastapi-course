@@ -11,8 +11,6 @@ export default function Post({
   setStateMessage,
   setState,
   setOpenMessageModal,
-  setMessageStatus,
-  setStatusText,
 }) {
   const [post, setPost] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -74,8 +72,7 @@ export default function Post({
           <div className=" flex flex-col gap-2 p-2">
             <EditPost
               post={post}
-              setMessageStatus={setMessageStatus}
-              setStatusText={setStatusText}
+              setPost={setPost}
               editPostModalOpen={editPostModalOpen}
               setEditPostModalOpen={setEditPostModalOpen}
               setStateMessage={setStateMessage}
@@ -84,8 +81,6 @@ export default function Post({
             />
             <DeleteModal
               setStateMessage={setStateMessage}
-              setMessageStatus={setMessageStatus}
-              setStatusText={setStatusText}
               setOpenMessageModal={setOpenMessageModal}
               setState={setState}
               setOpenDeleteModal={setOpenDeleteModal}

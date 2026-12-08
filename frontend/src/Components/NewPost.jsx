@@ -1,15 +1,14 @@
 import { useRef } from "react";
 import mainApi from "../APIs";
+import { getError } from "./utils/getError";
 
 export default function DataPopup({
   newPostModalOpen,
   setStateMessage,
-  setState,
   setnewPostModalOpen,
   setOpenMessageModal,
-  setMessageStatus,
-  setStatusText,
-  getPosts
+  getPosts,
+  setState
 }) {
   const newPost = useRef(null);
   async function handleSubmit(e) {
@@ -20,43 +19,12 @@ export default function DataPopup({
     try {
       const response = await mainApi.post("/posts", postData);
       setStateMessage(`Post ${response.statusText} Succesfully`);
-      setMessageStatus(response.status);
-      setStatusText(response.statusText);
+      setState('success')
       setnewPostModalOpen(false);
       setOpenMessageModal(true);
       getPosts()
     } catch (error) {
-      if (error.response) {
-        const detail = error.response.data?.detail;
-
-        let message;
-
-        if (typeof detail === "string") {
-          message = detail;
-        } else if (Array.isArray(detail)) {
-          message = detail.map((err) => err.msg).join(", ");
-        } else {
-          message = "Something went wrong";
-        }
-
-        setStateMessage(message);
-        setMessageStatus(error.response.status);
-        setStatusText(error.response.statusText);
-      } else if (error.request) {
-        setStateMessage("Server is not responding");
-        setMessageStatus(null);
-        setStatusText("Network Error");
-      } else {
-        setStateMessage(error.message || "Something went wrong");
-        setMessageStatus(null);
-        setStatusText("Request Error");
-      }
-
-      setState("error");
-      setnewPostModalOpen(false);
-      setOpenMessageModal(true);
-
-      console.log(error.response || error.request || error.message);
+     getError(error)
     }
   }
   const handleCloseNewPostForm = () => {

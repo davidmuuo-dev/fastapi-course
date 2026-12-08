@@ -1,18 +1,22 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Button from "./Button";
 import { Link, useNavigate } from "react-router";
 import mainApi from "../APIs.jsx";
 import { useCurrentUser } from "../UserContext.jsx";
+import { getError } from "./utils/getError.js";
+import { GoEye } from "react-icons/go";
+import { GoEyeClosed } from "react-icons/go";
 export default function Login({
   setOpenMessageModal,
   setStateMessage,
-  setMessageStatus,
-  setStatusText,
   setState,
 }) {
   const loginForm = useRef(null);
   const { fetchUser } = useCurrentUser();
   const navigate = useNavigate();
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState("");
+  const [email,setEmail] = useState("")
   async function handleLogin(e) {
     e.preventDefault();
 
@@ -21,46 +25,18 @@ export default function Login({
       const response = await mainApi.post("/users/token", form_data);
       if (response.status == 200) {
         localStorage.setItem("access_token", response.data.access_token);
-        setStateMessage(`Logged in Succesfully`);
-        setMessageStatus(response.status);
-        setStatusText(response.statusText);
         setOpenMessageModal(true);
+        setStateMessage("Login successful");
         setState("success");
         fetchUser();
         navigate("/");
         //setOpenMessageModal(false);
       }
     } catch (error) {
-      console.log(error.response?.data);
-      if (error.response) {
-        const detail = error.response.data?.detail;
-
-        let message;
-
-        if (typeof detail === "string") {
-          message = detail;
-        } else if (Array.isArray(detail)) {
-          message = detail.map((err) => err.msg).join(", ");
-        } else {
-          message = "Something went wrong";
-        }
-
-        setStateMessage(message);
-        setMessageStatus(error.response.status);
-        setStatusText(error.response.statusText);
-      } else if (error.request) {
-        setStateMessage("Server is not responding");
-        setMessageStatus(null);
-        setStatusText("Network Error");
-      } else {
-        setStateMessage(error.message || "Something went wrong");
-        setMessageStatus(null);
-        setStatusText("Request Error");
-      }
+      const errorMessage = getError(error);
+      setStateMessage(errorMessage);
       setState("error");
       setOpenMessageModal(true);
-
-      console.log(error.response || error.request || error.message);
     }
   }
   return (
@@ -72,15 +48,41 @@ export default function Login({
           className="flex flex-col w-[80%] md:w-[40%] lg:w-[30%] gap-5 mt-30  bg-gray-700 rounded-md shadow-2xl shadow-gray-800 p-4"
         >
           <p className="text-gray-100">Login to continue.</p>
-          <Input type="email" name="username" placeholder="Email..." />
-          <Input type="password" name="password" placeholder="Pasword..." />
+          <Input type="email" name="username" placeholder="Email..." value={email} onChange={(e) => setEmail(e.target.value)} required ref={email} />
+          <div className="flex justify-between items-center border border-gray-300 rounded-lg  bg-gray-400">
+            <Input
+              className="grow"
+              type={showPassword ? "text" : "password"}
+              name="password"
+              placeholder="Pasword..."
+              value={password}
+              required
+              onChange={(e) => setPassword(e.target.value)}
+            />{" "}
+            <button
+              className="pr-1"
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+            >
+              {" "}
+              {showPassword ? (
+                <GoEyeClosed className="text-2xl" />
+              ) : (
+                <GoEye className="text-2xl" />
+              )}
+            </button>
+          </div>
           <div className="flex justify-between p-2">
-            <Button onClick={() => navigate("/")} className="bg-gray-200 px-3 py-1" type="button">
+            <Button
+              onClick={() => navigate("/")}
+              className="bg-gray-500 px-3 py-1"
+              type="button"
+            >
               Cancel
             </Button>
-            <Button className="bg-gray-400 px-3 py-1" type="submit">
+            <button className="bg-sky-500 px-3 py-1 disabled:bg-sky-500/30 rounded-lg" type="submit" disabled={password.length < 8 || email == ''}>
               Submit
-            </Button>
+            </button>
           </div>
           <p className="text-gray-100">
             Don't have an account?{" "}
@@ -100,13 +102,16 @@ export default function Login({
   );
 }
 
-function Input({ type, name, placeholder }) {
+function Input({ type, name, placeholder, value, onChange, className }) {
   return (
     <input
       type={type}
       name={name}
       placeholder={placeholder}
-      className="outline-none border border-gray-300 rounded-lg p-2 bg-gray-400 "
+      value={value}
+      onChange={onChange}
+      required
+      className={`outline-none  rounded-lg p-2 bg-gray-400 ${className} `}
     />
   );
 }
