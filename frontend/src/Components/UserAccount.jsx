@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCurrentUser } from "../UserContext";
 import Button from "./Button";
 import { useNavigate } from "react-router";
@@ -25,7 +25,11 @@ export default function UserAccount({
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const { fetchUser, currentUser, logout } = useCurrentUser();
-
+  const changePasswordForm = useRef(null);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
+  const submitBtn = useRef();
   useEffect(() => {
     fetchUser();
   }, [fetchUser]);
@@ -78,27 +82,60 @@ export default function UserAccount({
 
     try {
       const response = mainApi.patch(`/users/${currentUser.id}`, userData);
-      if (response.status == 401 | response.status == 403){
-        navigate("/login")
+      if ((response.status == 401) | (response.status == 403)) {
+        navigate("/login");
       }
       fetchUser();
     } catch (error) {
       console.log(error.response?.data);
     }
-
-
   };
 
   const handleDeletePicture = async () => {
     try {
-      const response = mainApi.delete(`/users/${currentUser.id}/picture`)
-      fetchUser()
-      
-      console.log(response)
+      const response = mainApi.delete(`/users/${currentUser.id}/picture`);
+      fetchUser();
+
+      console.log(response);
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
-  }
+  };
+
+  const handleChangePassword = async (e) => {
+    e.preventDefault();
+    const token = localStorage.getItem("access_token");
+    if (!token) {
+      navigate("/login");
+    }
+    if (newPassword != confirmPassword) {
+      console.log("New password does not match.");
+    } else {
+      submitBtn.current.disabled = true;
+      submitBtn.current.textContent = "Changing Password...";
+    }
+    try {
+      const response = await mainApi.patch("/users/me/password", {
+        current_password: currentPassword,
+        new_password: newPassword,
+      });
+      if (response.status === 401) {
+        navigate("/login");
+        return;
+      }
+      setConfirmPassword("");
+      setCurrentPassword("");
+      setNewPassword("");
+      console.log(response);
+      navigate("/login");
+    } catch (error) {
+      console.log(error.response?.detail);
+    } finally {
+      submitBtn.current.disabled = false;
+      submitBtn.current.textContent = "Change Password";
+    }
+  };
+
   return (
     <>
       {!currentUser ? (
@@ -212,7 +249,11 @@ export default function UserAccount({
           </form>
 
           {/*Change password */}
-          <form className="my-7 p-5 bg-slate-500/40 rounded-2xl ">
+          <form
+            ref={changePasswordForm}
+            onSubmit={handleChangePassword}
+            className="my-7 p-5 bg-slate-500/40 rounded-2xl "
+          >
             <p className="text-2xl font-semibold text-white my-2">
               Change Password
             </p>
@@ -222,8 +263,13 @@ export default function UserAccount({
                 Current password
               </label>
               <input
-                type="text"
+                type="password"
+                name="current_password"
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
                 className="bg-gray-700 my-2 p-2 outline-0 rounded-xl"
+                required
+                minLength={8}
               />
             </div>
             <div className="flex flex-col w-full md:max-w-[90%] text-white ml-3">
@@ -231,9 +277,13 @@ export default function UserAccount({
                 New Password
               </label>
               <input
-                type="text"
-                name="email"
+                type="password"
+                name="new_password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
                 className="bg-gray-700 p-2 outline-0 rounded-xl my-2"
+                required
+                minLength={8}
               />
             </div>
             <div className="flex flex-col w-full md:max-w-[90%] text-white ml-3">
@@ -241,12 +291,46 @@ export default function UserAccount({
                 Confirm Password
               </label>
               <input
-                type="text"
-                name="email"
+                type="password"
+                name="confirm_password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
                 className="bg-gray-700 p-2 my-2 outline-0 rounded-xl"
+                required
+                minLength={8}
               />
+              <p
+                className={
+                  newPassword === confirmPassword 
+                    ? "text-xs text-green-500"
+                    : "text-xs text-red-500"
+                }
+              >
+                {newPassword === confirmPassword 
+                  ? "New Password matches"
+                  : "New password does not match"}
+              </p>
             </div>
-            <Button className="px-4 py-2 ml-3 mt-4 bg-sky-500">Change</Button>
+            <div className="flex gap-3">
+              <Button
+                type="reset"
+                className="px-4 py-2 ml-3 mt-4 bg-sky-100"
+                onClick={() => {
+                  setConfirmPassword("");
+                  setNewPassword("");
+                  setCurrentPassword("");
+                }}
+              >
+                Cancel
+              </Button>
+              <button
+                ref={submitBtn}
+                type="submit"
+                className="px-4 py-2 ml-3 mt-4 bg-sky-500 rounded-lg"
+              >
+                Change Password
+              </button>
+            </div>
           </form>
 
           {/*Logout*/}
