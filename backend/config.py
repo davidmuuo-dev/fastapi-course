@@ -20,6 +20,6 @@ class Settings(BaseSettings):
     mail_password:SecretStr = SecretStr("")
     mail_from:str = ""
     mail_use_tls:bool = True
-    frontend_url:str = "htttp://localhost:8000"
+    frontend_url:str = "http://localhost:5173"
 
 settings = Settings()

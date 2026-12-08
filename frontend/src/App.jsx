@@ -14,6 +14,7 @@ import { useCurrentUser } from "./UserContext.jsx";
 import mainApi from "./APIs.jsx";
 import UserAccount from "./Components/UserAccount.jsx";
 import ForgotPassword from "./Components/ForgotPassword.jsx";
+import ResetPassword from "./Components/ResetPassword.jsx";
 function App() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -136,6 +137,7 @@ function App() {
           }
         ></Route>
         <Route path="/forgot-password" element={<ForgotPassword/>}/>
+        <Route path="/reset-password" element={<ResetPassword/>}/>
         <Route
           path="/account"
           element={
