@@ -129,9 +129,6 @@ function App() {
           path="/account"
           element={
             <UserAccount
-              setOpenMessageModal={setOpenMessageModal}
-              setState={setState}
-              setStateMessage={setStateMessage}
               setDeleteModal={setDeleteModal}
             />
           }

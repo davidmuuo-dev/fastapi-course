@@ -8,6 +8,8 @@ from fastapi.staticfiles import StaticFiles
 from routers import posts, users
 
 BASE_DIR = Path(__file__).resolve().parent
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     yield
@@ -16,7 +18,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-origins = ["http://localhost:5173",'http://127.0.0.1:8000']
+origins = ["http://localhost:5173", "http://127.0.0.1:8000"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -26,5 +28,4 @@ app.add_middleware(
 )
 app.include_router(users.router, prefix="/users", tags=["USERS"])
 app.include_router(posts.router, prefix="/posts", tags=["POSTS"])
-app.mount("/media", StaticFiles(directory=BASE_DIR / "media"), name="media")
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")

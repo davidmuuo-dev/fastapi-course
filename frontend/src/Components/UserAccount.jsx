@@ -3,19 +3,14 @@ import { useCurrentUser } from "../UserContext";
 import Button from "./Button";
 import { useNavigate } from "react-router";
 import mainApi from "../APIs";
-export default function UserAccount({
-  setOpenMessageModal,
-  setState,
-  setStateMessage,
-  setDeleteModal,
-  setMessageStatus,
-  setStatusText,
-}) {
+import { getError } from "./utils/getError";
+import { useSuccessContext } from "./utils/SuccessMessageContext";
+export default function UserAccount({ setDeleteModal }) {
+  const { setState, setOpenMessageModal, setStateMessage } =
+    useSuccessContext();
   const handleDelete = () => {
     setOpenMessageModal(true);
     setState("error");
-    setMessageStatus("");
-    setStatusText("");
     setStateMessage(
       "Are you sure you want to delete your account? This action cannot be undone and you will loose all you posts.",
     );
@@ -34,7 +29,9 @@ export default function UserAccount({
     fetchUser();
   }, [fetchUser]);
 
-  const handleUpload = async () => {
+  const handleUpload = async (e) => {
+    e.preventDefault(); // <-- THIS prevents the page reload
+    e.stopPropagation();
     const token = localStorage.getItem("access_token");
     if (!token) {
       navigate("/login");
@@ -43,10 +40,12 @@ export default function UserAccount({
     const formData = new FormData();
     formData.append("file", file);
     try {
+      console.log("starting");
       const response = await mainApi.patch(
         `/users/${currentUser.id}/picture`,
         formData,
       );
+      console.log(response);
       if (response.status === 401) {
         navigate("/login");
       }
@@ -56,12 +55,14 @@ export default function UserAccount({
       setPreview(response.data.image_path);
       setFile(null);
       setStateMessage(`Profile picture uploaded successfully in Succesfully`);
-      setMessageStatus(response.status);
-      setStatusText(response.statusText);
       setOpenMessageModal(true);
       setState("success");
     } catch (error) {
-      console.log(error);
+      const errorMessage = getError(error);
+      setStateMessage(errorMessage);
+      setState("error");
+      setOpenMessageModal(true);
+      console.log(errorMessage)
     }
   };
   const handleFileChange = (e) => {
@@ -93,9 +94,8 @@ export default function UserAccount({
 
   const handleDeletePicture = async () => {
     try {
-      const response = mainApi.delete(`/users/${currentUser.id}/picture`);
+      const response = await mainApi.delete(`/users/${currentUser.id}/picture`);
       fetchUser();
-
       console.log(response);
     } catch (error) {
       console.log(error);
@@ -129,7 +129,10 @@ export default function UserAccount({
       console.log(response);
       navigate("/login");
     } catch (error) {
-      console.log(error.response?.detail);
+      const errorMessage = getError(error);
+      setStateMessage(errorMessage);
+      setState("error");
+      setOpenMessageModal(true);
     } finally {
       submitBtn.current.disabled = false;
       submitBtn.current.textContent = "Change Password";
@@ -167,7 +170,7 @@ export default function UserAccount({
             </p>
             <div className="flex items-center gap-2 text-white mt-2">
               <img
-                src={`http://localhost:8000${currentUser?.image_path}`}
+                src={currentUser?.image_path}
                 alt="User Profile"
                 className="size-20 rounded-full"
               />
@@ -301,12 +304,12 @@ export default function UserAccount({
               />
               <p
                 className={
-                  newPassword === confirmPassword 
+                  newPassword === confirmPassword
                     ? "text-xs text-green-500"
                     : "text-xs text-red-500"
                 }
               >
-                {newPassword === confirmPassword 
+                {newPassword === confirmPassword
                   ? "New Password matches"
                   : "New password does not match"}
               </p>

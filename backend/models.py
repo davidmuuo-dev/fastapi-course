@@ -2,6 +2,7 @@ from __future__ import annotations  # noqa: EXE002
 
 from datetime import UTC, datetime
 
+from config import settings
 from database import Base
 from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -26,7 +27,7 @@ class User(Base):
     @property
     def image_path(self) -> str:
         if self.image_file:
-            return f"/media/profile_pics/{self.image_file}"
+            return f"{settings.endpoint_url}/profile_pics/{self.image_file}"
         return "/static/profile_pics/default.jpeg"
 
 

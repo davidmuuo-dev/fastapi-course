@@ -21,5 +21,9 @@ class Settings(BaseSettings):
     mail_from:str = ""
     mail_use_tls:bool = True
     frontend_url:str = "http://localhost:5173"
+    s3_bucket_name: str
+    s3_access_key:SecretStr | None = None
+    s3_secret_access_key:SecretStr | None = None
+    endpoint_url:str = ""
 
 settings = Settings()
