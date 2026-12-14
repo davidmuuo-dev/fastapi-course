@@ -44,9 +44,9 @@ export default function RequestMessage({
             <p className="md:text-2xl text-lg font-bold font-sans text-gray-900">{state === "error" ? "Error Message" : "Success Message"}</p>
             <Button
               onClick={handleCloseModal}
-              className="px-5 py-1 flex justify-center items-center text-gray-7 font-bold"
+              className="px-5 py-1 flex justify-center items-center text-gray-7 bg-gray-500 font-bold"
             >
-              <MdOutlineCancel className="md:text-2xl text-lg m-auto"/>
+              <MdOutlineCancel className="md:text-2xl text-lg text-gray-100 m-auto"/>
             </Button>
           </div>
           <p className="md:text-2xl text-lg font-medium md:pt-5 pt-2  md:pb-3 font-sans text-gray-900">
@@ -57,7 +57,7 @@ export default function RequestMessage({
             {deleteModal && (
               <Button
                 onClick={handleDeleteUser}
-                className="px-5 bg-red-200 text-red-900 py-1 text-gray-7mt-300 font-bold  "
+                className="px-5 bg-red-200 text-red-900 py-1 mt-300 font-bold  "
               >
                 Delete
               </Button>

@@ -16,9 +16,16 @@ import UserAccount from "./Components/UserAccount.jsx";
 import ForgotPassword from "./Components/ForgotPassword.jsx";
 import ResetPassword from "./Components/ResetPassword.jsx";
 import { useSuccessContext } from "./Components/utils/SuccessMessageContext.jsx";
+
+
 function App() {
+  const [newPostOpen,setNewPostOpen] = useState(false)
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+   const [loginStatus, setLoginStatus] = useState(true);
+  const { openMessageModal, setOpenMessageModal,state, setState,stateMessage, setStateMessage } = useSuccessContext();
+  const [deleteModal, setDeleteModal] = useState(false)
+  const { fetchUser } = useCurrentUser();
   async function getPosts() {
     try {
       const response = await mainApi.get("/posts");
@@ -29,14 +36,7 @@ function App() {
       setLoading(false);
     }
   }
-  const [loginStatus, setLoginStatus] = useState(true);
-  const { openMessageModal, setOpenMessageModal,state, setState,stateMessage, setStateMessage } = useSuccessContext();
-  const [newPostModalOpen, setnewPostModalOpen] = useState(false);
-  const [deleteModal, setDeleteModal] = useState(false);
-  const handleOpenNewPostForm = () => {
-    setnewPostModalOpen(true);
-  };
-  const { fetchUser } = useCurrentUser();
+ 
   useEffect(() => {
     fetchUser();
   }, [fetchUser]);
@@ -50,19 +50,19 @@ function App() {
         deleteModal={deleteModal}
       />
       <NewPost
-        newPostModalOpen={newPostModalOpen}
-        setnewPostModalOpen={setnewPostModalOpen}
         setStateMessage={setStateMessage}
         setState={setState}
         openMessageModal={openMessageModal}
         setOpenMessageModal={setOpenMessageModal}
         getPosts={getPosts}
+        newPostOpen={newPostOpen}
+        setNewPostOpen={setNewPostOpen}
       />
 
       <Header
         loginStatus={loginStatus}
         setLoginStatus={setLoginStatus}
-        onClick={handleOpenNewPostForm}
+        setNewPostOpen={setNewPostOpen}
       />
       <Routes>
         <Route

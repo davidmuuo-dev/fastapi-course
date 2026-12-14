@@ -117,7 +117,7 @@ export default function Post({
               <div className="mt-5 flex justify-between">
                 <Button
                   onClick={handleBack}
-                  className="px-5 py-1 text-black font-bold "
+                  className="px-5 py-1 text-gray-500 bg-gray-300 font-bold "
                 >
                   Back
                 </Button>
@@ -126,13 +126,13 @@ export default function Post({
                     <div className="flex justify-between">
                       <Button
                         onClick={() => setEditPostModalOpen(true)}
-                        className="px-5 py-1 font-bold text-sky-500 "
+                        className="px-5 py-1 font-bold text-gray-100 bg-gray-500"
                       >
                         Edit
                       </Button>
                       <Button
                         onClick={() => setOpenDeleteModal(true)}
-                        className="font-bold px-5 py-1 text-red-500 "
+                        className="font-bold px-5 py-1 text-red-500 bg-red-200 "
                       >
                         Delete
                       </Button>

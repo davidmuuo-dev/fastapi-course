@@ -118,7 +118,7 @@ export default function Register({
           <div className="flex justify-between p-2">
             <Button
               onClick={() => navigate("/")}
-              className="bg-gray-200 px-3 py-1"
+              className="bg-gray-500  px-3 py-1"
               type="button"
             >
               Cancel

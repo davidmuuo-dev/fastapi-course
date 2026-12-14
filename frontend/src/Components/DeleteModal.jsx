@@ -42,9 +42,9 @@ export default function DeleteModal({
             <p>Delete Post</p>
             <Button
               onClick={handleCloseModal}
-              className="px-5 py-1 flex justify-center items-center text-gray-7 font-bold"
+              className="px-5 py-1 flex justify-center items-center text-gray-7 font-bold bg-gray-400 "
             >
-              <MdOutlineCancel className="md:text-2xl text-lg m-auto" />
+              <MdOutlineCancel className="md:text-2xl text-lg m-auto text-gray-100" />
             </Button>
           </div>
           <p className="text-xl font-medium font-sans text-gray-900">
@@ -55,7 +55,7 @@ export default function DeleteModal({
             {" "}
             <Button
               onClick={handleDelete}
-              className="px-5 py-1 text-gray-700 font-bold mt-3 "
+              className="px-5 py-1 text-red-500 bg-red-200 font-bold mt-3 "
             >
               Delete
             </Button>

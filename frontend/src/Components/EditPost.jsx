@@ -3,19 +3,20 @@ import mainApi from "../APIs";
 import { getError } from "./utils/getError";
 import { showSuccessMessage } from "./utils/showSuccessMessage";
 import { useNavigate } from "react-router";
+import Button from "./Button";
+import { useSuccessContext } from "./utils/SuccessMessageContext";
 export default function EditPost({
   editPostModalOpen,
-  setStateMessage,
-  setState,
   setEditPostModalOpen,
   setOpenMessageModal,
   post,
   setPost,
 }) {
+  const { setStateMessage, setState } = useSuccessContext();
   const [title, setTitle] = useState(post.title);
   const [content, setContent] = useState(post.content);
   const newPost = useRef(null);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   async function handleSubmit(e) {
     e.preventDefault();
     const formData = new FormData(newPost.current);
@@ -23,12 +24,12 @@ export default function EditPost({
     delete postData.post_id;
     try {
       const response = await mainApi.patch(`/posts/${post.id}`, postData);
-      if(response.status === 401){
-        navigate('/login')
+      if (response.status === 401) {
+        navigate("/login");
       }
       setEditPostModalOpen(false);
       setPost(response.data);
-      showSuccessMessage("Post editted successfully","success")
+      showSuccessMessage("Post editted successfully", "success");
     } catch (error) {
       const errorMessage = getError(error);
       setState("error");
@@ -80,19 +81,19 @@ export default function EditPost({
                 className="outline-0 w-full h-30 bg-gray-500/20 rounded-md p-2"
               ></textarea>
               <div className="flex justify-between ">
-                <button
+                <Button
                   onClick={handleCloseNewPostForm}
                   type="button"
-                  className="px-5 py-1 font-bold  text-gray-500"
+                  className="px-5 py-1 font-bold  text-gray-100 bg-gray-500"
                 >
                   Close
-                </button>
-                <button
+                </Button>
+                <Button
                   type="submit"
-                  className="px-5 py-1 font-bold text-sky-500"
+                  className="px-5 py-1 font-bold text-gray-100 bg-sky-500"
                 >
                   Submit
-                </button>
+                </Button>
               </div>
             </form>
           </dialog>

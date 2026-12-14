@@ -1,14 +1,28 @@
 import { useRef } from "react";
 import mainApi from "../APIs";
 import { getError } from "./utils/getError";
-
+//import Button from "./Button";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea"
+import { Field, FieldGroup } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 export default function DataPopup({
-  newPostModalOpen,
   setStateMessage,
-  setnewPostModalOpen,
   setOpenMessageModal,
   getPosts,
-  setState
+  setState,
+  newPostOpen,
+  setNewPostOpen,
 }) {
   const newPost = useRef(null);
   async function handleSubmit(e) {
@@ -19,63 +33,79 @@ export default function DataPopup({
     try {
       const response = await mainApi.post("/posts", postData);
       setStateMessage(`Post ${response.statusText} Succesfully`);
-      setState('success')
-      setnewPostModalOpen(false);
+      setState("success");
+      setNewPostOpen(false);
       setOpenMessageModal(true);
-      getPosts()
+      getPosts();
     } catch (error) {
-     getError(error)
+      getError(error);
     }
   }
-  const handleCloseNewPostForm = () => {
-    setnewPostModalOpen(false);
-  };
   return (
     <>
       {" "}
-      {newPostModalOpen && (
+      {newPostOpen && (
         <>
-          <dialog
-            open
+          <Dialog
+            open={newPostOpen}
+            onOpenChange={setNewPostOpen}
             className="flex flex-col justify-center bg-slate-500 items-center w-[80%] m-auto md:max-w-180 rounded-lg border border-blue-500 p-2 mt-5 z-999 backdrop-blur-lg"
           >
-            <p className="font-bold underline text-gray-900/60">
-              Create New Post
-            </p>
-            <form
-              onSubmit={handleSubmit}
-              ref={newPost}
-              className="w-[90%] flex flex-col  gap-5 "
-            >
-              <input
-                required
-                name="title"
-                placeholder="Post Title..."
-                className="outline-0 w-full bg-gray-200 rounded-md p-2"
-              />
-              <textarea
-                required
-                name="content"
-                placeholder="Post Content..."
-                className="outline-0 w-full h-30 bg-gray-200 rounded-md p-2"
-              ></textarea>
-              <div className="flex justify-between ">
-                <button
-                  onClick={handleCloseNewPostForm}
-                  type="button"
-                  className="px-5 py-1 font-bold  text-gray-100"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-1 font-bold text-sky-900 bg-sky-500 rounded-md"
-                >
-                  Submit
-                </button>
-              </div>
-            </form>
-          </dialog>
+            <DialogContent>
+              <DialogHeader>
+                {" "}
+                <DialogTitle className="font-bold underline text-gray-900/60">
+                  Create New Post
+                </DialogTitle>
+                <DialogDescription>
+                  Create your free account right away.
+                </DialogDescription>
+              </DialogHeader>
+
+              <form
+                onSubmit={handleSubmit}
+                ref={newPost}
+                className="w-full flex flex-col  gap-5 "
+              >
+                <FieldGroup>
+                  <Field>
+                    <Label htmlFor='title'>Title</Label>
+                    <Input
+                  required
+                  name="title"
+                />
+                  </Field>
+                  <Field>
+                    <Label htmlFor='content'>Content</Label>
+                    <Textarea
+                  required
+                  name="content"
+                  placeholder="Post Content..."
+                ></Textarea>
+                  </Field>
+                
+                </FieldGroup>
+                
+
+                <DialogFooter>
+                  <DialogClose
+                    render={
+                      <Button type="button" variant="outline">
+                        Cancel
+                      </Button>
+                    }
+                  />
+
+                  <Button
+                    type="submit"
+                    variant=""
+                  >
+                    Submit
+                  </Button>
+                </DialogFooter>
+              </form>
+            </DialogContent>
+          </Dialog>
         </>
       )}{" "}
     </>

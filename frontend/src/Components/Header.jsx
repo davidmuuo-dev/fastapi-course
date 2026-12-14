@@ -4,7 +4,7 @@ import Button from "./Button.jsx";
 import logo1 from "../assets/logo1.jpg";
 import { useNavigate } from "react-router";
 
-export default function Header({ onClick }) {
+export default function Header({ setNewPostOpen }) {
   const { currentUser, fetchUser, logout } = useCurrentUser();
   const navigate = useNavigate()
   useEffect(() => {
@@ -25,11 +25,11 @@ export default function Header({ onClick }) {
             >
               Home
             </Button>
-            <Button onClick={()=> navigate("/account")} className="text-gray-300 bg-gray-800 p-2">{currentUser.email}</Button>
+            <Button onClick={()=> navigate("/account")} className="text-gray-100 bg-gray-800 p-2">{currentUser.email}</Button>
             
 
             <Button
-              onClick={onClick}
+              onClick={() => setNewPostOpen(true)}
               className="border-2 border-gray-900 bg-gray-800 backdrop-blur-2xl text-gray-100 px-5 py-1"
             >
               New Post
@@ -55,13 +55,13 @@ export default function Header({ onClick }) {
             </Button>
             <Button
               onClick={() => (window.location = "/register")}
-              className="border-2 border-gray-900 bg-gray-500 backdrop-blur-2xl text-gray-900 px-5 py-1"
+              className="border-2 border-gray-900 bg-gray-500 backdrop-blur-2xl text-gray-100 px-5 py-1"
             >
               Register
             </Button>
             <Button
               onClick={() => (window.location = "/login")}
-              className="border-2 border-gray-900 text-gray-900 px-5 py-1 bg-gray-500"
+              className="border-2 border-gray-900 text-gray-100 px-5 py-1 bg-gray-500"
             >
               Login
             </Button>

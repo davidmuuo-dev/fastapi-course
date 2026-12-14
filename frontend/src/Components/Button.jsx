@@ -1,7 +1,8 @@
-export default function Button({ onClick, type,children, className = "" }) {
+import { Button } from "@/components/ui/button.jsx";
+export default function MainButton({ onClick, type,children, className = "" }) {
     return (
-        <button onClick={onClick} type={type} className={`rounded-lg ${className}`}>
+        <Button onClick={onClick} type={type} className={`rounded-lg ${className}`}>
             {children}{" "}
-        </button>
+        </Button>
     );
 }
