@@ -26,7 +26,7 @@ export default function Header({ setNewPostOpen }) {
             >
               Home
             </Button>
-            <Button onClick={()=> navigate("/account")} variant="ghost">{currentUser.email}</Button>
+            <Button onClick={()=> navigate("/account")} type='button' variant="ghost">{currentUser.email}</Button>
             
 
             <Button
@@ -56,13 +56,13 @@ export default function Header({ setNewPostOpen }) {
               Home
             </Button>
             <Button
-              onClick={() => (window.location = "/register")}
+              onClick={() => navigate("/register")}
               variant="ghost"
             >
               Register
             </Button>
             <Button
-              onClick={() => (window.location = "/login")}
+              onClick={() => navigate("/login")}
             variant='ghost'
             >
               Login

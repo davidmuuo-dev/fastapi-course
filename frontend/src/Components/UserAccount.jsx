@@ -1,10 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { useCurrentUser } from "../UserContext";
-import Button from "./Button";
+import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router";
 import mainApi from "../APIs";
 import { getError } from "./utils/getError";
 import { useSuccessContext } from "./utils/SuccessMessageContext";
+import {
+  Card,
+  CardHeader,
+  CardDescription,
+  CardContent,
+  CardTitle,
+} from "@/components/ui/card";
+import { Field, FieldDescription, FieldGroup } from "@/components/ui/field";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Eye, EyeOff } from "lucide-react";
 export default function UserAccount({ setDeleteModal }) {
   const { setState, setOpenMessageModal, setStateMessage } =
     useSuccessContext();
@@ -19,7 +30,10 @@ export default function UserAccount({ setDeleteModal }) {
   const navigate = useNavigate();
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
-  const { fetchUser, currentUser, logout } = useCurrentUser();
+  const { fetchUser, currentUser} = useCurrentUser();
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const changePasswordForm = useRef(null);
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -62,7 +76,7 @@ export default function UserAccount({ setDeleteModal }) {
       setStateMessage(errorMessage);
       setState("error");
       setOpenMessageModal(true);
-      console.log(errorMessage)
+      console.log(errorMessage);
     }
   };
   const handleFileChange = (e) => {
@@ -142,220 +156,252 @@ export default function UserAccount({ setDeleteModal }) {
   return (
     <>
       {!currentUser ? (
-        <div className="my-7 p-2 text-xl w-fit m-auto text-white font-semibold bg-slate-500/40 rounded-xl">
-          <div>
-            <p className="my-4">Register or login to continue.</p>
-            <div className="flex justify-between">
+        <div className="size-full flex justify-center items-center mt-5">
+          {" "}
+          <Card className="max-w-lg">
+            <CardHeader>Register or login to continue.</CardHeader>
+            <CardDescription>
+              You ned to login or register an account in order to access this
+              page.
+            </CardDescription>
+            <CardContent className="flex justify-end gap-5">
               <Button
+                type="button"
+                variant="outline"
                 onClick={() => navigate("/login")}
-                className="ml-2 text-lg font-normal bg-sky-500 py-1 px-2 mt-3 "
               >
                 Login
               </Button>
               <Button
+                type="button"
+                variant="default"
                 onClick={() => navigate("/")}
-                className="ml-2 text-lg font-normal bg-sky-500 py-1 px-2 mt-3 "
               >
                 Home
               </Button>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
         </div>
       ) : (
-        <div className="my-2 mx-5 w-screen min-h-screen md:max-w-250">
+        <div className="my-2 mx-5 w-screen min-h-screen flex flex-col gap-5 md:max-w-250">
           {/*User info */}
-          <div className="my-7 p-3">
-            <p className="text-2xl my-3 font-semibold text-white ">
-              Account Settings.
-            </p>
-            <div className="flex items-center gap-2 text-white mt-2">
-              <img
-                src={currentUser?.image_path}
-                alt="User Profile"
-                className="size-20 rounded-full"
-              />
-              <div>
-                <p className="text-xl">{currentUser?.username ?? ""}</p>
-                <p className="text-gray-500">{currentUser?.email ?? ""}</p>
+          <Card className="max-w-lg">
+            <p className="text-2xl font-semibold">Account Settings.</p>
+            <CardContent>
+              <div className="flex items-center gap-2">
+                <img
+                  src={currentUser?.image_path}
+                  alt="User Profile"
+                  className="size-20 rounded-full"
+                />
+                <div>
+                  <p className="text-xl">{currentUser?.username ?? ""}</p>
+                  <p className="text-muted-foreground">
+                    {currentUser?.email ?? ""}
+                  </p>
+                </div>
               </div>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
 
           {/*Update profile */}
-          <form
-            className="my-7 p-5 bg-slate-500/40 rounded-2xl "
-            onSubmit={handleUpdateUser}
-          >
-            <p className="text-2xl font-semibold text-white">Update Profile</p>
-            <div className="flex flex-col gap-3 mt-2 w-full md:max-w-[90%] text-white ml-3">
-              <label htmlFor="username" className="text-lg my-2 font-medium">
-                Username
-              </label>
-              <input
-                type="text"
-                defaultValue={currentUser?.username ?? ""}
-                name="username"
-                className="bg-gray-700 p-2 outline-0 rounded-xl my-2 "
-              />
-            </div>
-            <div className="flex flex-col w-full md:max-w-[90%] text-white ml-3">
-              <label htmlFor="username" className="text-lg font-medium my-2">
-                Email
-              </label>
-              <input
-                type="text"
-                defaultValue={currentUser?.email ?? ""}
-                name="email"
-                className="bg-gray-700 p-2 outline-0 rounded-xl my-2"
-              />
-            </div>
-            <Button className="px-4 py-2 ml-3 mt-4 bg-sky-500">Update</Button>
-          </form>
+          <Card className="max-w-lg">
+            <CardHeader>
+              <CardTitle>Update Profile</CardTitle>
+              <CardDescription>
+                You can change your details here.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleUpdateUser}>
+                <FieldGroup>
+                  <Field>
+                    <Label htmlFor="username">Username</Label>
+                    <Input
+                      type="text"
+                      defaultValue={currentUser?.username ?? ""}
+                      name="username"
+                    />
+                  </Field>
+
+                  <Field>
+                    <Label htmlFor="email">Email</Label>
+                    <Input
+                      type="text"
+                      defaultValue={currentUser?.email ?? ""}
+                      name="email"
+                    />
+                  </Field>
+                  <Button>Update</Button>
+                </FieldGroup>
+              </form>
+            </CardContent>
+          </Card>
 
           {/*Upload  profile picture */}
-          <form
-            onSubmit={handleUpload}
-            className="my-7 p-5 bg-slate-500/40 rounded-2xl"
-          >
-            <p className="text-2xl font-semibold text-white my-2">
-              Profile Picture
-            </p>
-            <div
-              className={
-                preview
-                  ? "size-50 rounded-full m-2  object-cover"
-                  : "size-50 rounded-full m-2 hidden object-cover"
-              }
-            >
-              <img src={preview} alt="img" className="size-full rounded-full" />
-            </div>
-            <input
-              type="file"
-              name="profile-pic"
-              accept="image/*"
-              onChange={handleFileChange}
-              className="ml-3 block w-[70%] text-sm text-slate-50 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer bg-gray-700 rounded-md"
-            />
-
-            <div className="flex gap-5">
-              <Button className="px-4 py-2 ml-3 mt-4 bg-sky-500" type="submit">
-                Upload
-              </Button>
-              <Button
-                className="px-4 py-2 ml-3 mt-4 bg-sky-200 border-2 text-gray-800"
-                type="button"
-                onClick={handleDeletePicture}
-              >
-                Delete Picture
-              </Button>
-            </div>
-          </form>
+          <Card className="max-w-lg">
+            <CardHeader>
+              <CardTitle>Profile Picture</CardTitle>
+              <CardDescription>
+                Upload or delete your profile picture here.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleUpload}>
+                <div
+                  className={
+                    preview
+                      ? "size-50 rounded-full m-2  object-cover"
+                      : "size-50 rounded-full m-2 hidden object-cover"
+                  }
+                >
+                  <img
+                    src={preview}
+                    alt="img"
+                    className="size-full rounded-full"
+                  />
+                </div>
+                <FieldGroup>
+                  <Field>
+                    <Input
+                      type="file"
+                      name="profile-pic"
+                      accept="image/*"
+                      onChange={handleFileChange}
+                    />
+                  </Field>
+                  <Field>
+                    <div className="flex gap-5">
+                      <Button variant="default" type="submit">
+                        Upload
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="destructive"
+                        onClick={handleDeletePicture}
+                      >
+                        Delete Picture
+                      </Button>
+                    </div>
+                  </Field>
+                </FieldGroup>
+              </form>
+            </CardContent>
+          </Card>
 
           {/*Change password */}
-          <form
-            ref={changePasswordForm}
-            onSubmit={handleChangePassword}
-            className="my-7 p-5 bg-slate-500/40 rounded-2xl "
-          >
-            <p className="text-2xl font-semibold text-white my-2">
-              Change Password
-            </p>
-
-            <div className="flex flex-col w-full md:max-w-[90%] text-white ml-3">
-              <label htmlFor="username" className=" my-2 text-lg font-medium">
-                Current password
-              </label>
-              <input
-                type="password"
-                name="current_password"
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                className="bg-gray-700 my-2 p-2 outline-0 rounded-xl"
-                required
-                minLength={8}
-              />
-            </div>
-            <div className="flex flex-col w-full md:max-w-[90%] text-white ml-3">
-              <label htmlFor="username" className="text-lg font-medium my-2">
-                New Password
-              </label>
-              <input
-                type="password"
-                name="new_password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                className="bg-gray-700 p-2 outline-0 rounded-xl my-2"
-                required
-                minLength={8}
-              />
-            </div>
-            <div className="flex flex-col w-full md:max-w-[90%] text-white ml-3">
-              <label htmlFor="username" className="text-lg my-2 font-medium">
-                Confirm Password
-              </label>
-              <input
-                type="password"
-                name="confirm_password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className="bg-gray-700 p-2 my-2 outline-0 rounded-xl"
-                required
-                minLength={8}
-              />
-              <p
-                className={
-                  newPassword === confirmPassword
-                    ? "text-xs text-green-500"
-                    : "text-xs text-red-500"
-                }
-              >
-                {newPassword === confirmPassword
-                  ? "New Password matches"
-                  : "New password does not match"}
-              </p>
-            </div>
-            <div className="flex gap-3">
-              <Button
-                type="reset"
-                className="px-4 py-2 ml-3 mt-4 bg-sky-100"
-                onClick={() => {
-                  setConfirmPassword("");
-                  setNewPassword("");
-                  setCurrentPassword("");
-                }}
-              >
-                Cancel
-              </Button>
-              <button
-                ref={submitBtn}
-                type="submit"
-                className="px-4 py-2 ml-3 mt-4 bg-sky-500 rounded-lg"
-              >
-                Change Password
-              </button>
-            </div>
-          </form>
-
-          {/*Logout*/}
-          <div className="p-5 bg-slate-500/40 rounded-2xl ">
-            <Button
-              onClick={() => logout()}
-              className="px-6 py-3 ml-3 mt-4 mb-2 bg-white text-gray-950"
-            >
-              Logout
-            </Button>
-          </div>
-
+          <Card className="max-w-lg">
+            <CardHeader>
+              <CardTitle>Change Password</CardTitle>
+              <CardDescription>
+                Here's where you can change you password.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form ref={changePasswordForm} onSubmit={handleChangePassword}>
+                <FieldGroup>
+                  <Field>
+                    <Label htmlFor="username">Current password</Label>
+                    <div className="relative">
+                      <Input
+                        type={showCurrentPassword ? "text" : "password"}
+                        name="current_password"
+                        value={currentPassword}
+                        onChange={(e) => setCurrentPassword(e.target.value)}
+                        required
+                        minLength={8}
+                      />
+                      <Button
+                        onClick={() => setShowCurrentPassword((prev) => !prev)}
+                        className="absolute right-0 top-0"
+                        variant="icon"
+                      >
+                        {showCurrentPassword ? <EyeOff /> : <Eye />}
+                      </Button>
+                    </div>
+                  </Field>
+                  <Field>
+                    <Label htmlFor="username">New Password</Label>
+                    <div className="relative">
+                      {" "}
+                      <Input
+                        type={showNewPassword ? "text" : "password"}
+                        name="new_password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        required
+                        minLength={8}
+                      />
+                      <Button
+                        onClick={() => setShowNewPassword((prev) => !prev)}
+                        className="absolute right-0 top-0"
+                        variant="icon"
+                      >
+                        {showNewPassword ? <EyeOff /> : <Eye />}
+                      </Button>
+                    </div>
+                  </Field>
+                  <Field>
+                    <Label htmlFor="username">Confirm Password</Label>
+                    <div className="relative">
+                      <Input
+                        type="password"
+                        name="confirm_password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        required
+                        minLength={8}
+                      />
+                      <Button
+                        onClick={() => setShowConfirmPassword((prev) => !prev)}
+                        className="absolute right-0 top-0"
+                        variant="icon"
+                      >
+                        {showConfirmPassword ? <EyeOff /> : <Eye />}
+                      </Button>
+                    </div>
+                    <FieldDescription
+                      className={
+                        newPassword === confirmPassword
+                          ? "text-xs text-success"
+                          : "text-xs text-destructive"
+                      }
+                    >
+                      {newPassword === confirmPassword
+                        ? "New Password matches"
+                        : "New password does not match"}
+                    </FieldDescription>
+                  </Field>
+                  <Field>
+                    <Button ref={submitBtn} type="submit" variant="default">
+                      Change Password
+                    </Button>
+                    <Button
+                      type="reset"
+                      variant="outline"
+                      onClick={() => {
+                        setConfirmPassword("");
+                        setNewPassword("");
+                        setCurrentPassword("");
+                      }}
+                    >
+                      Cancel
+                    </Button>
+                  </Field>
+                </FieldGroup>
+              </form>
+            </CardContent>
+          </Card>
           {/*Delete account*/}
-          <div className="my-7 p-5 bg-slate-500/40 rounded-2xl ">
-            <p className="text-2xl font-semibold text-red-500">Danger Zone.</p>
+          <Card className="max-w-lg">
+            <CardHeader><CardTitle className="text-destructive max-w-sm">Danger Zone.</CardTitle></CardHeader>
             <Button
               onClick={handleDelete}
-              className="px-6 py-3 ml-3 mt-4 mb-2 bg-red-100 border border-red-500 text-xl text-red-950"
+              variant="destructive"
             >
               Delete Account
             </Button>
-          </div>
+          </Card>
         </div>
       )}
     </>

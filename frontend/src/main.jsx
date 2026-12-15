@@ -12,7 +12,6 @@ createRoot(document.getElementById("root")).render(
       <UserProvider>
         <SuccessMessageProvider>
           <TooltipProvider>
-            {" "}
             <App />
           </TooltipProvider>
         </SuccessMessageProvider>

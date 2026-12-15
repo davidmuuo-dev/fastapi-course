@@ -1,14 +1,15 @@
 import { useNavigate } from "react-router";
 import mainApi from "../APIs.jsx";
 import { useCurrentUser } from "../UserContext.jsx";
-import { MdOutlineCancel } from "react-icons/md";
-import Button from "./Button.jsx";
+import { Button } from "@/components/ui/button.jsx";
+import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert.jsx";
+import { CircleX } from "lucide-react";
 export default function RequestMessage({
   state,
   stateMessage,
   openMessageModal,
   setOpenMessageModal,
-  deleteModal,
+  deleteModal,extramsg
 }) {
   const { currentUser } = useCurrentUser();
   const navigate = useNavigate();
@@ -22,7 +23,7 @@ export default function RequestMessage({
       await mainApi.delete(`/users/${currentUser.id}`);
       setOpenMessageModal(false);
       navigate("/");
-      window.location.reload()
+      window.location.reload();
     } catch (error) {
       console.log(error);
     }
@@ -30,30 +31,16 @@ export default function RequestMessage({
   return (
     <>
       {openMessageModal && (
-        <dialog
-          open
-          className=" w-[75%] md:max-w-150 m-auto rounded-sm   mt-0.4 z-999 bg-gray-200 backdrop-blur-lg absolute  left-0 top-0"
-        >
-          <div
-            className={
-              state === "error"
-                ? "text-lg w-full bg-red-200 border-b-2 border-red-600 rounded-y-sm flex justify-between items-center p-1 "
-                : "text-xs w-full bg-green-100 border-b-2 border-green-600 rounded-sm  flex justify-between p-1 items-center"
-            }
-          >
-            <p className="md:text-2xl text-lg font-bold font-sans text-gray-900">{state === "error" ? "Error Message" : "Success Message"}</p>
-            <Button
-              onClick={handleCloseModal}
-              className="px-5 py-1 flex justify-center items-center text-gray-7 bg-gray-500 font-bold"
-            >
-              <MdOutlineCancel className="md:text-2xl text-lg text-gray-100 m-auto"/>
-            </Button>
-          </div>
-          <p className="md:text-2xl text-lg font-medium md:pt-5 pt-2  md:pb-3 font-sans text-gray-900">
-            {stateMessage}
-          </p>
+        <Alert variant={state} className='max-w-lg relative m-auto'>
+          <AlertTitle>{stateMessage}</AlertTitle>
+          <AlertDescription>{extramsg}
+          </AlertDescription>
+          <Button
+            onClick={handleCloseModal} variant="icon" className='absolute top-0 right-0'>
+            <CircleX  />
+          </Button>
+
           <div className="w-full flex justify-between p-2">
-            {" "}
             {deleteModal && (
               <Button
                 onClick={handleDeleteUser}
@@ -63,7 +50,7 @@ export default function RequestMessage({
               </Button>
             )}
           </div>
-        </dialog>
+        </Alert>
       )}
     </>
   );

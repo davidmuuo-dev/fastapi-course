@@ -42,8 +42,6 @@ export default function Posts({ posts, loading, getPosts }) {
             </svg>
           </div>
         ) : (
-          <div className="flex w-full">
-            
             <div className="gap-2 mt-3  flex flex-col grow ">
               {posts.map((post) => {
                 return (
@@ -120,9 +118,9 @@ export default function Posts({ posts, loading, getPosts }) {
                 );
               })}{" "}
             </div>
-          </div>
+          
         )}
-      </div>
+        </div>
     </>
   );
 }

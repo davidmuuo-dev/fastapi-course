@@ -38,7 +38,7 @@ export default function Login({
         localStorage.setItem("access_token", response.data.access_token);
         setOpenMessageModal(true);
         setStateMessage("Login successful");
-        setState("success");
+        setState("basic");
         fetchUser();
         navigate("/");
         //setOpenMessageModal(false);
@@ -46,7 +46,7 @@ export default function Login({
     } catch (error) {
       const errorMessage = getError(error);
       setStateMessage(errorMessage);
-      setState("error");
+      setState("destructive");
       setOpenMessageModal(true);
     }
   }
