@@ -4,13 +4,17 @@ import "./index.css";
 import App from "./App.jsx";
 import { BrowserRouter } from "react-router";
 import { UserProvider } from "./UserContext";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { SuccessMessageProvider } from "./Components/utils/SuccessMessageContext.jsx";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
       <UserProvider>
         <SuccessMessageProvider>
-          <App />
+          <TooltipProvider>
+            {" "}
+            <App />
+          </TooltipProvider>
         </SuccessMessageProvider>
       </UserProvider>
     </BrowserRouter>

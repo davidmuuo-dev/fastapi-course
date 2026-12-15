@@ -1,13 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { BiDislike } from "react-icons/bi";
-import { BiLike } from "react-icons/bi";
-import { BiSolidLike } from "react-icons/bi";
-import { BiCommentAdd } from "react-icons/bi";
-import { BiSolidDislike } from "react-icons/bi";
+import { Button } from "@/components/ui/button";
+import { Heart, ThumbsDown, MessageCircleMore, Send } from "lucide-react";
+import {
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
 export default function Posts({ posts, loading, getPosts }) {
-  const [like,setLike] = useState(true)
-  const [dislike,setDisLike] = useState(false)
+  const [like, setLike] = useState(true);
+  const [dislike, setDisLike] = useState(false);
   useEffect(() => {
     getPosts();
   }, [getPosts]);
@@ -37,59 +42,84 @@ export default function Posts({ posts, loading, getPosts }) {
             </svg>
           </div>
         ) : (
-          <div className="  gap-2 p-2 grid grid-cols-[repeat(auto-fit,minmax(600px,1fr))] ">
-            {posts.map((post) => {
-              return (
-                <div
-                  key={post.id}
-                  className="bg-gray-200 backdrop-blur-xl rounded-lg p-4 flex gap-2"
-                >
-                  <div>
+          <div className="flex w-full">
+            
+            <div className="gap-2 mt-3  flex flex-col grow ">
+              {posts.map((post) => {
+                return (
+                  <Card
+                    key={post.id}
+                    className="relative mx-auto w-full  max-w-lg pt-0"
+                    size="lg"
+                  >
+                    <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
                     <img
-                      src={`http://localhost:8000${post.author?.image_path}`}
-                      alt={post.author?.username}
-                      className="w-15 h-15 rounded-full object-cover"
+                      src="/home/h4cker/Desktop/Projects/fastapi-course/frontend/src/assets/blog.jpg"
+                      alt="Event cover"
+                      className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40"
                     />
-                  </div>
-                  <div className="  grow md:max-w-[80%] max-w-[89%] " key={post.id}>
-                    <div className="flex justify-between ">
-                      <div className="flex justify-baseline gap-0.5 flex-col">
-                        <Link to={`/posts/${post.id}`}>
-                          {" "}
-                          <p className="font-medium text-gray-900">
-                            {post.title}
-                          </p>
-                        </Link>
+
+                    <CardHeader className="flex gap-2">
+                      <div className="shrink-0">
+                        <img
+                          src={`http://localhost:8000${post.author?.image_path}`}
+                          alt={post.author?.username}
+                          className="w-15 h-15 rounded-full object-cover"
+                        />
                       </div>
-                      <div className="flex flex-col items-end">
-                        <p className="text-xs text-gray-900">
-                          {new Date(post.date_posted).toLocaleDateString()}
-                        </p>
-                        <p className="text-xs text-gray-900">
-                          {new Date(post.date_posted).toLocaleTimeString()}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex justify-between items-end w-full">
                       <div>
-                        {" "}
-                        <p className="mt-2 text-sm line-clamp-1">
+                        <CardTitle>
+                          <Link to={`/posts/${post.id}`}>{post.title}</Link>
+                        </CardTitle>
+                        <CardDescription className="line-clamp-2">
                           {post.content}
-                        </p>
-                        <p className="text-xs text-gray-900 underline">
+                        </CardDescription>
+                      </div>
+                    </CardHeader>
+                    <CardFooter className="flex justify-between">
+                      <div className="flex flex-col gap-1">
+                        <Link className="inline-block text-sm underline-offset-4 hover:underline font-bold">
                           {post.author.username}
+                        </Link>
+                        <p className="text-xs text-muted-foreground">
+                          {new Date(post.date_posted).toLocaleDateString()}
                         </p>
                       </div>
                       <div className="flex gap-3 items-center">
-                        <button type="button" onClick={() => setLike(prev => !prev)}>{like ? <BiSolidLike  className="text-xl font-bold"/> : <BiLike className="text-xl font-bold"/> }</button>
-                        <BiCommentAdd className="text-xl font-bold"/>
-                        <button type="button" onClick={() => setDisLike(prev => !prev)}>{dislike ? <BiSolidDislike  className="text-xl font-bold"/> : <BiDislike className="text-xl font-bold"/> }</button>
+                        <Button
+                          type="button"
+                          variant="icon"
+                          onClick={() => setLike((prev) => !prev)}
+                        >
+                          {like ? (
+                            <Heart className="text-xl stroke-1 fill-destructive stroke-destructive" />
+                          ) : (
+                            <Heart className="text-xl stroke-1" />
+                          )}
+                        </Button>
+                        <Button type="button" variant="icon">
+                          <MessageCircleMore className="text-xl stroke-1" />
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="icon"
+                          onClick={() => setDisLike((prev) => !prev)}
+                        >
+                          {dislike ? (
+                            <ThumbsDown className="text-xl stroke-1 fill-secondary-foreground stroke-muted-foreground" />
+                          ) : (
+                            <ThumbsDown className="text-xl stroke-1" />
+                          )}
+                        </Button>
+                        <Button type="button" variant="icon">
+                          <Send className="text-xl stroke-1" />
+                        </Button>
                       </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}{" "}
+                    </CardFooter>
+                  </Card>
+                );
+              })}{" "}
+            </div>
           </div>
         )}
       </div>

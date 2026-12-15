@@ -17,14 +17,20 @@ import ForgotPassword from "./Components/ForgotPassword.jsx";
 import ResetPassword from "./Components/ResetPassword.jsx";
 import { useSuccessContext } from "./Components/utils/SuccessMessageContext.jsx";
 
-
 function App() {
-  const [newPostOpen,setNewPostOpen] = useState(false)
+  const [newPostOpen, setNewPostOpen] = useState(false);
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
-   const [loginStatus, setLoginStatus] = useState(true);
-  const { openMessageModal, setOpenMessageModal,state, setState,stateMessage, setStateMessage } = useSuccessContext();
-  const [deleteModal, setDeleteModal] = useState(false)
+  const [loginStatus, setLoginStatus] = useState(true);
+  const {
+    openMessageModal,
+    setOpenMessageModal,
+    state,
+    setState,
+    stateMessage,
+    setStateMessage,
+  } = useSuccessContext();
+  const [deleteModal, setDeleteModal] = useState(false);
   const { fetchUser } = useCurrentUser();
   async function getPosts() {
     try {
@@ -36,12 +42,12 @@ function App() {
       setLoading(false);
     }
   }
- 
+
   useEffect(() => {
     fetchUser();
   }, [fetchUser]);
   return (
-    <div className="min-h-screen relative min-w-screen  bg-background text-foreground">
+    <div className="min-h-dvh relative min-w-dvh  bg-background text-foreground">
       <RequestMessage
         state={state}
         stateMessage={stateMessage}
@@ -65,18 +71,21 @@ function App() {
         setNewPostOpen={setNewPostOpen}
       />
       <Routes>
-        <Route
-          path="/"
-          element={
-            <Posts
-              posts={posts}
-              setPosts={setPosts}
-              loading={loading}
-              setLoading={setLoading}
-              getPosts={getPosts}
-            />
-          }
-        ></Route>
+       
+          <Route
+            path="/"
+            element={
+              <Posts
+                posts={posts}
+                setPosts={setPosts}
+                loading={loading}
+                setLoading={setLoading}
+                getPosts={getPosts}
+              />
+            }
+          ></Route>
+       
+
         <Route
           path="/posts"
           element={
@@ -127,11 +136,7 @@ function App() {
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route
           path="/account"
-          element={
-            <UserAccount
-              setDeleteModal={setDeleteModal}
-            />
-          }
+          element={<UserAccount setDeleteModal={setDeleteModal} />}
         />
       </Routes>
     </div>
