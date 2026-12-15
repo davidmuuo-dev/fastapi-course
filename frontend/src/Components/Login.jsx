@@ -1,11 +1,22 @@
 import { useRef, useState } from "react";
-import Button from "./Button";
+import { Button } from "@/components/ui/button";
 import { Link, useNavigate } from "react-router";
 import mainApi from "../APIs.jsx";
 import { useCurrentUser } from "../UserContext.jsx";
 import { getError } from "./utils/getError.js";
 import { GoEye } from "react-icons/go";
 import { GoEyeClosed } from "react-icons/go";
+import { Input } from "@/components/ui/input";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Field, FieldLabel, FieldGroup } from "@/components/ui/field";
 export default function Login({
   setOpenMessageModal,
   setStateMessage,
@@ -16,7 +27,7 @@ export default function Login({
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState("");
-  const [email,setEmail] = useState("")
+  const [email, setEmail] = useState("");
   async function handleLogin(e) {
     e.preventDefault();
 
@@ -40,78 +51,97 @@ export default function Login({
     }
   }
   return (
-    <>
-      <div className="size-full flex justify-center items-center ">
-        <form
-          onSubmit={handleLogin}
-          ref={loginForm}
-          className="flex flex-col w-[80%] md:w-[40%] lg:w-[30%] gap-5 mt-30  bg-gray-700 rounded-md shadow-2xl shadow-gray-800 p-4"
-        >
-          <p className="text-gray-100">Login to continue.</p>
-          <Input type="email" name="username" placeholder="Email..." value={email} onChange={(e) => setEmail(e.target.value)} required ref={email} />
-          <div className="flex justify-between items-center border border-gray-300 rounded-lg  bg-gray-400">
-            <Input
-              className="grow"
-              type={showPassword ? "text" : "password"}
-              name="password"
-              placeholder="Pasword..."
-              value={password}
-              required
-              onChange={(e) => setPassword(e.target.value)}
-            />{" "}
-            <button
-              className="pr-1"
-              type="button"
-              onClick={() => setShowPassword((prev) => !prev)}
-            >
-              {" "}
-              {showPassword ? (
-                <GoEyeClosed className="text-2xl" />
-              ) : (
-                <GoEye className="text-2xl" />
-              )}
-            </button>
-          </div>
-          <div className="flex justify-between p-2">
-            <Button
-              onClick={() => navigate("/")}
-              className="bg-gray-500 px-3 py-1"
-              type="button"
-            >
-              Cancel
-            </Button>
-            <button className="bg-sky-500 px-3 py-1 disabled:bg-sky-500/30 rounded-lg" type="submit" disabled={password.length < 8 || email == ''}>
-              Submit
-            </button>
-          </div>
-          <p className="text-gray-100">
-            Don't have an account?{" "}
-            <Link className="underline text-blue-500" to="/register">
-              Register
-            </Link>{" "}
-          </p>
-          <p className="text-gray-100">
-            Forgot Password?{" "}
-            <Link className="underline text-blue-500" to="/forgot-password">
-              Reset Password
-            </Link>{" "}
-          </p>
-        </form>
-      </div>
-    </>
-  );
-}
+    <div className="mt-10 flex justify-center items-center bg-background text-foreground">
+      <Card className="w-full max-w-[90%] sm:max-w-sm">
+        <CardHeader>
+          <CardTitle>Login.</CardTitle>
+          <CardDescription>
+            Login to continue using your brevity account.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleLogin} ref={loginForm}>
+            <FieldGroup>
+              <Field>
+                <FieldLabel>Email</FieldLabel>
+                <Input
+                  type="email"
+                  name="username"
+                  placeholder="email@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  ref={email}
+                />
+              </Field>
+              <Field>
+                <div className="flex items-center">
+                  <FieldLabel>Password</FieldLabel>
+                  <Link
+                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+                    to="/forgot-password"
+                  >
+                    Forgot Password ?
+                  </Link>
+                </div>
+                <div className="relative">
+                  <Input
+                    className="grow"
+                    type={showPassword ? "text" : "password"}
+                    name="password"
+                    placeholder="Pasword..."
+                    value={password}
+                    required
+                    onChange={(e) => setPassword(e.target.value)}
+                  />{" "}
+                  <Button
+                    variant="icon"
+                    type="button"
+                    className="absolute right-0 top-0"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                  >
+                    {" "}
+                    {showPassword ? (
+                      <GoEyeClosed className="text-2xl" />
+                    ) : (
+                      <GoEye className="text-2xl" />
+                    )}
+                  </Button>
+                </div>
+              </Field>
+            </FieldGroup>
 
-function Input({ type, name, placeholder, value, onChange, className }) {
-  return (
-    <input
-      type={type}
-      name={name}
-      placeholder={placeholder}
-      value={value}
-      onChange={onChange}
-      required
-      className={`outline-none  rounded-lg p-2 bg-gray-400 ${className} `}
-    />
+            <CardFooter className="mt-3">
+              <div className="flex flex-col w-full">
+                <div className="flex justify-between p-2">
+                  <Button
+                    onClick={() => navigate("/")}
+                    variant="outline"
+                    type="button"
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="submit"
+                    variant="default"
+                    disabled={password.length < 8 || email == ""}
+                  >
+                    Submit
+                  </Button>
+                </div>
+                <CardAction>
+                  <Link
+                    to="/register"
+                    className="inline-block text-sm underline-offset-4 hover:underline"
+                  >
+                    Don't have an account?
+                  </Link>
+                </CardAction>
+              </div>
+            </CardFooter>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

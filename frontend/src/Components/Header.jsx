@@ -3,6 +3,7 @@ import { useCurrentUser } from "../UserContext.jsx";
 import Button from "./Button.jsx";
 import logo1 from "../assets/logo1.jpg";
 import { useNavigate } from "react-router";
+import { ThemeToggle } from "./ThemeToggle.jsx";
 
 export default function Header({ setNewPostOpen }) {
   const { currentUser, fetchUser, logout } = useCurrentUser();
@@ -11,8 +12,8 @@ export default function Header({ setNewPostOpen }) {
     fetchUser();
   }, [fetchUser]);
   return (
-    <header className="flex items-center justify-between border-b border-gray-200">
-      <img src={logo1} alt="Company logo" className="size-32 rounded-full" />
+    <header className="flex items-center justify-between border-b border-border">
+      <img src={logo1} alt="Company logo" className="size-20 md:size-32 rounded-full" />
 
       <div className="flex gap-2 p-1">
         {currentUser ? (
@@ -42,6 +43,7 @@ export default function Header({ setNewPostOpen }) {
             >
               Logout
             </Button>
+            <ThemeToggle/>
           </>
         ) : (
           <div className="flex gap-2">
@@ -65,6 +67,7 @@ export default function Header({ setNewPostOpen }) {
             >
               Login
             </Button>
+            <ThemeToggle/>
           </div>
         )}
       </div>
