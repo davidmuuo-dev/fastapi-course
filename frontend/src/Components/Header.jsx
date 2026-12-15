@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useCurrentUser } from "../UserContext.jsx";
-import Button from "./Button.jsx";
+import { Button } from "@/components/ui/button";
 import logo1 from "../assets/logo1.jpg";
 import { useNavigate } from "react-router";
 import { ThemeToggle } from "./ThemeToggle.jsx";
@@ -22,16 +22,16 @@ export default function Header({ setNewPostOpen }) {
               onClick={() => {
                 navigate("/");
               }}
-              className="bg-gray-600 text-gray-100 px-5 py-1"
+             variant="ghost"
             >
               Home
             </Button>
-            <Button onClick={()=> navigate("/account")} className="text-gray-100 bg-gray-800 p-2">{currentUser.email}</Button>
+            <Button onClick={()=> navigate("/account")} variant="ghost">{currentUser.email}</Button>
             
 
             <Button
               onClick={() => setNewPostOpen(true)}
-              className="border-2 border-gray-900 bg-gray-800 backdrop-blur-2xl text-gray-100 px-5 py-1"
+             variant="ghost"
             >
               New Post
             </Button>
@@ -39,7 +39,7 @@ export default function Header({ setNewPostOpen }) {
               onClick={() => {
                 logout();
               }}
-              className="bg-gray-600 text-gray-100 px-5 py-1"
+              variant="ghost"
             >
               Logout
             </Button>
@@ -51,19 +51,19 @@ export default function Header({ setNewPostOpen }) {
               onClick={() => {
                 navigate("/");
               }}
-              className="bg-gray-600 text-gray-100 px-5 py-1"
+              variant="ghost"
             >
               Home
             </Button>
             <Button
               onClick={() => (window.location = "/register")}
-              className="border-2 border-gray-900 bg-gray-500 backdrop-blur-2xl text-gray-100 px-5 py-1"
+              variant="ghost"
             >
               Register
             </Button>
             <Button
               onClick={() => (window.location = "/login")}
-              className="border-2 border-gray-900 text-gray-100 px-5 py-1 bg-gray-500"
+            variant='ghost'
             >
               Login
             </Button>
