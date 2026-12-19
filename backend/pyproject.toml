@@ -14,6 +14,8 @@ dependencies = [
     "boto3>=1.44.21",
     "fastapi[standard]>=0.143.0",
     "greenlet>=3.5.6",
+    "modo>=0.0.15",
+    "moto[iam,s3,sts]>=5.2.7",
     "pillow>=13.0.0",
     "psycopg[binary]>=3.3.9",
     "pwdlib[argon2]>=0.4.2",
@@ -31,6 +33,10 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "modo[s3]>=0.0.15",
+    "factory-boy>=3.3.3",
+    "httpx>=0.28.1",
+    "moto[s3]>=5.2.7",
     "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
 ]
