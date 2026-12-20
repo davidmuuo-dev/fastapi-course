@@ -21,26 +21,35 @@ export default function Header({ setNewPostOpen }) {
         </p>
         DevLog
       </div>
-      <div className="flex gap-2 items-center justify-center">
-        <Input
-          placeholder="Search posts here..."
-          value={searchTerm}
-          onChange={setSearchTerm}
-          leftIcon={<Search />}
-          rightIcon={
-            <Button onClick={() => setSearchTerm('')} size="icon" variant="outline">
-              <CircleX />
-            </Button>
-          }
-        />
-        <Button onClick={()=> console.log(searchTerm)} disabled={searchTerm === ''} variant="primary" size="md">
-          Search <ArrowRight />
-        </Button>
-      </div>
 
       <div className="flex gap-2 p-1">
         {currentUser ? (
           <>
+            <div className="flex gap-2 items-center justify-center">
+              <Input
+                placeholder="Search posts here..."
+                value={searchTerm}
+                onChange={setSearchTerm}
+                leftIcon={<Search />}
+                rightIcon={
+                  <Button
+                    onClick={() => setSearchTerm("")}
+                    size="icon"
+                    variant="outline"
+                  >
+                    <CircleX />
+                  </Button>
+                }
+              />
+              <Button
+                onClick={() => console.log(searchTerm)}
+                disabled={searchTerm === ""}
+                variant="primary"
+                size="md"
+              >
+                Search <ArrowRight />
+              </Button>
+            </div>
             <Button
               onClick={() => {
                 navigate("/");

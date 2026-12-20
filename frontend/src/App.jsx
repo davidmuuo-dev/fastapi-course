@@ -2,7 +2,7 @@ import "./App.css";
 import { useCallback, useEffect, useState } from "react";
 import { Routes } from "react-router";
 import { Route } from "react-router";
-import Header from "./Components/Header.jsx";
+//import Header from "./Components/Header.jsx";
 import Posts from "./Components/Posts.jsx";
 import Post from "./Components/Post.jsx";
 import Error from "./Components/Error.jsx";
@@ -16,10 +16,11 @@ import UserAccount from "./Components/UserAccount.jsx";
 import ForgotPassword from "./Components/ForgotPassword.jsx";
 import ResetPassword from "./Components/ResetPassword.jsx";
 import { useSuccessContext } from "./Components/utils/SuccessMessageContext.jsx";
+import LandingPage from "./Components/LandingPage";
 
 function App() {
   const [newPostOpen, setNewPostOpen] = useState(false);
-  const [loginStatus, setLoginStatus] = useState(true);
+//  const [loginStatus, setLoginStatus] = useState(true);
   const {
     openMessageModal,
     setOpenMessageModal,
@@ -36,40 +37,41 @@ function App() {
   const [total, setTotal] = useState(0);
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
-const [loadingMore, setLoadingMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
 
-const getPosts = useCallback(async (skip = 0, limit = 10) => {
-  if (skip === 0) {
-    setLoading(true);
-  } else {
-    setLoadingMore(true);
-  }
-
-  try {
-    const response = await mainApi.get("/posts/", {
-      params: { skip, limit },
-    });
-
+  const getPosts = useCallback(async (skip = 0, limit = 10) => {
     if (skip === 0) {
-      setPosts(response.data.posts);
+      setLoading(true);
     } else {
-      // Deduplicate by post.id in case React StrictMode fires twice in dev
-      setPosts((prev) => {
-        const existingIds = new Set(prev.map((p) => p.id));
-        const newPosts = response.data.posts.filter((p) => !existingIds.has(p.id));
-        return [...prev, ...newPosts];
-      });
+      setLoadingMore(true);
     }
 
-    setHasMore(response.data.has_more);
-  } catch (err) {
-    console.error(err);
-  } finally {
-    setLoading(false);
-    setLoadingMore(false);
-  }
-}, []);
+    try {
+      const response = await mainApi.get("/posts/", {
+        params: { skip, limit },
+      });
 
+      if (skip === 0) {
+        setPosts(response.data.posts);
+      } else {
+        // Deduplicate by post.id in case React StrictMode fires twice in dev
+        setPosts((prev) => {
+          const existingIds = new Set(prev.map((p) => p.id));
+          const newPosts = response.data.posts.filter(
+            (p) => !existingIds.has(p.id),
+          );
+          return [...prev, ...newPosts];
+        });
+      }
+
+      setHasMore(response.data.has_more);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+      setLoadingMore(false);
+    }
+  }, []);
 
   useEffect(() => {
     fetchUser();
@@ -93,27 +95,14 @@ const getPosts = useCallback(async (skip = 0, limit = 10) => {
         setNewPostOpen={setNewPostOpen}
       />
 
-      <Header
-        loginStatus={loginStatus}
-        setLoginStatus={setLoginStatus}
-        setNewPostOpen={setNewPostOpen}
-      />
+      {//<Header
+       // loginStatus={loginStatus}
+        //setLoginStatus={setLoginStatus}
+       // setNewPostOpen={setNewPostOpen}
+      ///>
+      }
       <Routes>
-        <Route
-          path="/"
-          element={
-            <Posts
-              posts={posts}
-              setPosts={setPosts}
-              loading={loading}
-              setLoading={setLoading}
-              getPosts={getPosts}
-               total={total}
-              hasMore={hasMore}
-              loadingMore={loadingMore}
-            />
-          }
-        ></Route>
+        <Route path="/" element={<LandingPage />}></Route>
 
         <Route
           path="/posts"
@@ -127,7 +116,6 @@ const getPosts = useCallback(async (skip = 0, limit = 10) => {
               total={total}
               hasMore={hasMore}
               loadingMore={loadingMore}
-
             />
           }
         ></Route>

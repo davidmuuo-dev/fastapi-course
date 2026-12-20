@@ -40,7 +40,7 @@ export default function Login({
         setStateMessage("Login successful");
         setState("basic");
         fetchUser();
-        navigate("/");
+        navigate("/posts");
         //setOpenMessageModal(false);
       }
     } catch (error) {
