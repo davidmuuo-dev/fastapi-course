@@ -1,5 +1,5 @@
 import "./App.css";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Routes } from "react-router";
 import { Route } from "react-router";
 import Header from "./Components/Header.jsx";
@@ -19,8 +19,6 @@ import { useSuccessContext } from "./Components/utils/SuccessMessageContext.jsx"
 
 function App() {
   const [newPostOpen, setNewPostOpen] = useState(false);
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [loginStatus, setLoginStatus] = useState(true);
   const {
     openMessageModal,
@@ -32,16 +30,46 @@ function App() {
   } = useSuccessContext();
   const [deleteModal, setDeleteModal] = useState(false);
   const { fetchUser } = useCurrentUser();
-  async function getPosts() {
-    try {
-      const response = await mainApi.get("/posts");
-      setPosts(response.data);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
+  // In App.jsx (or whichever parent holds getPosts)
+  const [posts, setPosts] = useState([]);
+  // eslint-disable-next-line no-unused-vars
+  const [total, setTotal] = useState(0);
+  const [hasMore, setHasMore] = useState(false);
+  const [loading, setLoading] = useState(true);
+const [loadingMore, setLoadingMore] = useState(false);
+
+const getPosts = useCallback(async (skip = 0, limit = 10) => {
+  if (skip === 0) {
+    setLoading(true);
+  } else {
+    setLoadingMore(true);
   }
+
+  try {
+    const res = await mainApi.get("/posts/", {
+      params: { skip, limit },
+    });
+
+    if (skip === 0) {
+      setPosts(res.data.posts);
+    } else {
+      // Deduplicate by post.id in case React StrictMode fires twice in dev
+      setPosts((prev) => {
+        const existingIds = new Set(prev.map((p) => p.id));
+        const newPosts = res.data.posts.filter((p) => !existingIds.has(p.id));
+        return [...prev, ...newPosts];
+      });
+    }
+
+    setHasMore(res.data.has_more);
+  } catch (err) {
+    console.error(err);
+  } finally {
+    setLoading(false);
+    setLoadingMore(false);
+  }
+}, []);
+
 
   useEffect(() => {
     fetchUser();
@@ -71,20 +99,21 @@ function App() {
         setNewPostOpen={setNewPostOpen}
       />
       <Routes>
-       
-          <Route
-            path="/"
-            element={
-              <Posts
-                posts={posts}
-                setPosts={setPosts}
-                loading={loading}
-                setLoading={setLoading}
-                getPosts={getPosts}
-              />
-            }
-          ></Route>
-       
+        <Route
+          path="/"
+          element={
+            <Posts
+              posts={posts}
+              setPosts={setPosts}
+              loading={loading}
+              setLoading={setLoading}
+              getPosts={getPosts}
+               total={total}
+              hasMore={hasMore}
+              loadingMore={loadingMore}
+            />
+          }
+        ></Route>
 
         <Route
           path="/posts"
@@ -95,6 +124,10 @@ function App() {
               loading={loading}
               setLoading={setLoading}
               getPosts={getPosts}
+              total={total}
+              hasMore={hasMore}
+              loadingMore={loadingMore}
+
             />
           }
         ></Route>
