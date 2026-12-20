@@ -1,7 +1,7 @@
 import pytest
 from httpx import AsyncClient
 
-from tests.conftest import auth_header, create_test_user, login_user
+from tests.conftest import auth_header, create_test_user, login_user  # noqa: F401
 
 
 @pytest.mark.anyio

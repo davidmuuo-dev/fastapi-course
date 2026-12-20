@@ -2,6 +2,18 @@ import mainApi from "../APIs.jsx";
 import Button from "./Button.jsx";
 import { getError } from "./utils/getError.js";
 import { MdOutlineCancel } from "react-icons/md";
+import {
+  AlertDialog,
+  AlertDialogMedia,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+} from "@/components/ui/alert-dialog.jsx";
+import { Trash2Icon } from "lucide-react";
 export default function DeleteModal({
   openDeleteModal,
   setOpenDeleteModal,
@@ -34,33 +46,36 @@ export default function DeleteModal({
   return (
     <>
       {openDeleteModal && (
-        <dialog
-          open
-          className=" w-[75%] md:max-w-150 m-auto rounded-sm border border-red-500  mt-0.4 z-999 bg-gray-200 backdrop-blur-lg absolute left-0 top-0"
-        >
-          <div className="text-lg w-full bg-red-200 border-b-2 border-red-600 rounded-y-sm flex justify-between p-1.5 ">
-            <p>Delete Post</p>
-            <Button
-              onClick={handleCloseModal}
-              className="px-5 py-1 flex justify-center items-center text-gray-7 font-bold bg-gray-400 "
-            >
-              <MdOutlineCancel className="md:text-2xl text-lg m-auto text-gray-100" />
-            </Button>
-          </div>
-          <p className="text-xl font-medium font-sans text-gray-900">
-            Are you sure you want to delete this post? This action cannot be
-            undone.
-          </p>
-          <div className="w-full flex justify-end">
-            {" "}
-            <Button
-              onClick={handleDelete}
-              className="px-5 py-1 text-red-500 bg-red-200 font-bold mt-3 "
-            >
-              Delete
-            </Button>
-          </div>
-        </dialog>
+        <AlertDialog open>
+          <AlertDialogContent>
+            <AlertDialogHeader>Delete Post</AlertDialogHeader>
+            <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
+              <Trash2Icon />
+            </AlertDialogMedia>
+            <AlertDialogTitle>Delete Post?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {" "}
+              Are you sure you want to delete this post? This action cannot be
+              undone.
+            </AlertDialogDescription>
+            <AlertDialogFooter>
+              <AlertDialogCancel variant="outline">
+                <Button onClick={handleCloseModal}>
+                  <MdOutlineCancel />
+                </Button>
+              </AlertDialogCancel>
+              <AlertDialogAction variant="destructive">
+                {" "}
+                <Button
+                  onClick={handleDelete}
+                  className="px-5 py-1 text-red-500 bg-red-200 font-bold mt-3 "
+                >
+                  Delete
+                </Button>
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       )}
     </>
   );

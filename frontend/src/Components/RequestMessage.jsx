@@ -4,6 +4,8 @@ import { useCurrentUser } from "../UserContext.jsx";
 import { Button } from "@/components/ui/button.jsx";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert.jsx";
 import { CircleX } from "lucide-react";
+
+
 export default function RequestMessage({
   state,
   stateMessage,
@@ -55,3 +57,4 @@ export default function RequestMessage({
     </>
   );
 }
+

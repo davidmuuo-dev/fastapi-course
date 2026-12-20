@@ -67,7 +67,7 @@ export default function Posts({ posts, loading, getPosts }) {
                       </div>
                       <div>
                         <CardTitle>
-                          <Link to={`/posts/${post.id}`}>{post.title}</Link>
+                          <Button variant="link"><Link to={`/posts/${post.id}`}>{post.title}</Link></Button>
                         </CardTitle>
                         <CardDescription className="line-clamp-2">
                           {post.content}
