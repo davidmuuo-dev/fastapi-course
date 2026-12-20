@@ -94,6 +94,9 @@ async def get_all_user(db: Annotated[AsyncSession, Depends(get_db)]):
     return users
 
 
+# --------------------------------
+# Getting user login token
+# -------------------------------
 @router.post("/token", response_model=Token)
 async def login_for_access_token(
     form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
@@ -224,7 +227,9 @@ async def delete_user(user_id: int, db: Annotated[AsyncSession, Depends(get_db)]
     if old_filename:
         await delete_profile_image(old_filename)
 
-
+# --------------------------------
+# Uploading  user profile picture
+# -------------------------------
 @router.patch("/{user_id}/picture", response_model=UserPrivate)
 async def upload_profile_picture(
     user_id: int,
@@ -273,7 +278,9 @@ async def upload_profile_picture(
 
     return current_user
 
-
+# --------------------------------
+# Deleting user profile picture
+# -------------------------------
 @router.delete("/{user_id}/picture", response_model=UserPrivate)
 async def delete_user_picture(
     user_id: int,
@@ -297,7 +304,9 @@ async def delete_user_picture(
     delete_profile_image(old_filename)
     return current_user
 
-
+# --------------------------------
+# User forgot password
+# -------------------------------
 @router.post("/forgot-password", status_code=status.HTTP_202_ACCEPTED)
 async def forgot_password(
     request_data: ForgotPasswordRequest,
@@ -338,7 +347,9 @@ async def forgot_password(
         "message": "If an account exists with email, you will recieve a password reset link."
     }
 
-
+# --------------------------------
+# User reset password
+# -------------------------------
 @router.post("/reset-password", status_code=status.HTTP_200_OK)
 async def reset_password(
     request_data: ResetPasswordRequest, db: Annotated[AsyncSession, Depends(get_db)]
@@ -381,7 +392,9 @@ async def reset_password(
         "message": "Password reset Successfully.You can now login with your new password."
     }
 
-
+# --------------------------------
+# User change password
+# -------------------------------
 @router.patch("/me/password", status_code=status.HTTP_200_OK)
 async def change_password(
     password_data: ChangePasswordRequest,
@@ -400,3 +413,5 @@ async def change_password(
     )
     await db.commit()
     return {"message": "Password changed successfully."}
+
+

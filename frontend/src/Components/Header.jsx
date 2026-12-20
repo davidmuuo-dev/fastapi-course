@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useCurrentUser } from "../UserContext.jsx";
-import { Button } from "@/components/motion/button/base.jsx";
+import { Button } from "@/components/motion/button/base";
 import { Terminal, Search, ArrowRight, CircleX } from "lucide-react";
 import { useNavigate } from "react-router";
 import { ThemeToggle } from "./ThemeToggle.jsx";

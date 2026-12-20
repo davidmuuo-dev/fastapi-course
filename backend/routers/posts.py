@@ -43,6 +43,41 @@ async def home_page(
     )
 
 
+# --------------------------------------
+# Getting  current user posts alone.
+# --------------------------------------
+@router.get("/myPosts", response_model=PaginatedPostsResponse)
+async def get_current_user_posts(
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user:currentUser,
+    skip: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=30)] = settings.posts_per_page,
+):
+    count_result = await db.execute(
+        select(func.count())
+        .select_from(models.Post)
+        .where(models.Post.user_id == current_user.id)
+    )
+    total = count_result.scalar() or 0
+    result = await db.execute(
+        select(models.Post)
+        .options(selectinload(models.Post.author))
+        .where(models.Post.user_id == current_user.id)
+        .order_by(models.Post.date_posted.desc())
+        .offset(skip)
+        .limit(limit)
+    )
+    my_posts = result.scalars().all()
+    has_more = skip + len(my_posts) < total
+    return PaginatedPostsResponse(
+        posts=[PostResponse.model_validate(post) for post in my_posts],
+        total=total,
+        skip=skip,
+        limit=limit,
+        has_more=has_more,
+    )
+
+
 # --------------------------------
 # Getting single post endpoint
 # -------------------------------

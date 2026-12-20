@@ -46,22 +46,22 @@ const getPosts = useCallback(async (skip = 0, limit = 10) => {
   }
 
   try {
-    const res = await mainApi.get("/posts/", {
+    const response = await mainApi.get("/posts/", {
       params: { skip, limit },
     });
 
     if (skip === 0) {
-      setPosts(res.data.posts);
+      setPosts(response.data.posts);
     } else {
       // Deduplicate by post.id in case React StrictMode fires twice in dev
       setPosts((prev) => {
         const existingIds = new Set(prev.map((p) => p.id));
-        const newPosts = res.data.posts.filter((p) => !existingIds.has(p.id));
+        const newPosts = response.data.posts.filter((p) => !existingIds.has(p.id));
         return [...prev, ...newPosts];
       });
     }
 
-    setHasMore(res.data.has_more);
+    setHasMore(response.data.has_more);
   } catch (err) {
     console.error(err);
   } finally {
