@@ -6,7 +6,6 @@ import {
   MessageCircle,
   Settings,
   SquareChevronDown,
-  Terminal,
   ThumbsUp,
   TrendingUp,
 } from "lucide-react";
@@ -29,16 +28,12 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import DevLog from "./DevLog";
 export default function LandingPage() {
   return (
     <div>
       <div className="flex  justify-around m-auto items-baseline w-[96%] sm:[75%] sm:max-w-350">
-        <div className="flex items-center gap-0.4 text-xs sm:text-lg">
-          <p className="bg-purple-500 rounded-xs">
-            <Terminal className="sm:size-7 size-3" />
-          </p>
-          DevLog
-        </div>
+        <DevLog/>
         <DropdownMenu>
           <DropdownMenuTrigger>
             <Button className="sm:hidden" variant="icon">
