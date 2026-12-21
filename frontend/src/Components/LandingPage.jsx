@@ -1,38 +1,34 @@
 import {
   ArrowRight,
   CloudLightning,
+  Mail,
   Menu,
+  MessageCircle,
   Settings,
   SquareChevronDown,
   Terminal,
+  ThumbsUp,
   TrendingUp,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/motion/dropdown-menu";
 import { Link } from "react-router";
 import { ThemeToggle } from "./ThemeToggle";
-import image1 from '../assets/image-1.jpg'
-import image2 from '../assets/image-2.jpg'
+import image1 from "../assets/image-1.jpg";
+import image2 from "../assets/image-2.jpg";
 import {
   Card,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 export default function LandingPage() {
   return (
     <div>
@@ -142,23 +138,71 @@ export default function LandingPage() {
             </CardHeader>
           </Card>
         </div>
-        <div className="grid grid-cols-2 w-[90%] ">
-            <div>
-                <p>Featured Posts</p>
-            <p>
-              Trending insights and engineering articles from software
-              developers.
-            </p>
-            </div>
-
-            <div>
-                <img src={image1} alt="FastAPI" className="object-cover rounded-2xl w-50" />
-                <div>
-                    
-                </div>
-            </div>
-         
+        <div className=" w-full flex flex-col items-center">
+          <CardTitle>Featured Posts</CardTitle>
+          <CardDescription className="lg:max-w[10ch]">
+            Trending insights and engineering articles from software developers.
+          </CardDescription>
         </div>
+        <div className="flex flex-col items-center  p-5 gap-5 w-[90%] xl:flex-row  lg:w-[70%]  ">
+          <div className="flex justify-center gap-3  w-full">
+            <img
+              src={image1}
+              alt="FastAPI"
+              className="object-cover rounded-2xl w-50"
+            />
+            <div>
+              <Button className="bg-success/50 my-2">Guides</Button>
+              <p className="font-semibold max-w-[30ch]">
+                Building scalable APIs with FastAPI and Redis.
+              </p>
+              <div className="flex justify-between items-end text-xs  mt-5">
+                <p>October 6, 2026</p>
+                <div className="flex gap-1.5 items-end">
+                  <ThumbsUp className="stroke-1" /> <span>58</span>
+                  <MessageCircle className="stroke-1" /> <span>8</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="flex justify-center xl:justify-end gap-3 w-full">
+            <img
+              src={image2}
+              alt="FastAPI"
+              className="object-cover rounded-2xl w-50"
+            />
+            <div>
+              <Button className="bg-success/50 my-2">Security</Button>
+              <p className="font-semibold max-w-[30ch]">
+                Authentication and JWT in FastAPI: A step-by-step guide.
+              </p>
+              <div className="flex justify-between items-end text-xs mt-5">
+                <p>October 6, 2026</p>
+                <div className="flex gap-1.5 items-end">
+                  <ThumbsUp className="stroke-1" /> <p>98</p>
+                  <MessageCircle className="stroke-1" /> <p>80</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <Card className="w-[90%] lg:max-w-[60%]  mt-10">
+          <CardHeader className="md:flex md:w-full md:justify-between md:items-center">
+            <div className="flex gap-3 items-center">
+              <Mail />
+              <div>
+                <CardTitle>Join the community</CardTitle>
+                <CardDescription>
+                  Get the latest articles, tutorials and ecosystem news.
+                </CardDescription>
+              </div>
+            </div>
+            <div className="flex gap-1 my-5 w-full md:max-w-[50%]">
+              <Input placeholder="Email address..." className="grow" />
+              <Button>Submit</Button>
+            </div>
+          </CardHeader>
+        </Card>
       </div>
     </div>
   );
