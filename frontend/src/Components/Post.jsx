@@ -1,11 +1,21 @@
 import mainApi from "../APIs.jsx";
-import { useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { useEffect, useState } from "react";
-import Button from "./Button.jsx";
+import { Button } from "@/components/ui/button.jsx";
 import Error from "./Error.jsx";
 import EditPost from "./EditPost.jsx";
 import DeleteModal from "./DeleteModal.jsx";
 import { useCurrentUser } from "../UserContext.jsx";
+import { commentPic } from "/home/h4cker/Desktop/Projects/fastapi-course/frontend/src/assets/image-2.jpg";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card.jsx";
+import { ArrowLeft, Edit, Trash } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea.jsx";
 
 export default function Post({
   setStateMessage,
@@ -19,6 +29,7 @@ export default function Post({
   const [editPostModalOpen, setEditPostModalOpen] = useState(false);
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const { currentUser } = useCurrentUser();
+  const navigate = useNavigate();
   useEffect(() => {
     async function getPosts() {
       try {
@@ -46,10 +57,6 @@ export default function Post({
     }
     getPosts();
   }, [post_id]);
-
-  function handleBack() {
-    window.location = "/";
-  }
 
   if (error) {
     return (
@@ -87,60 +94,91 @@ export default function Post({
               openDeleteModal={openDeleteModal}
               post={post}
             />
-            <div
-              className="bg-gray-200 rounded-lg p-2 md:max-w-150"
-              key={post.id}
-            >
-              <img
-                src={`${mainApi.defaults.baseURL}${post.author?.image_path}`}
-                alt={post.author?.username}
-                className="w-15 h-15 rounded-full object-cover"
-              />
-
-              <div className="flex justify-between">
-                <div className="flex justify-baseline gap-0.5 flex-col">
-                  <p className="font-medium text-blue-500">{post.title}</p>
-                  <p className="text-xs text-gray-700 underline">
-                    {post.author.username}
-                  </p>
-                </div>
-                <div className="flex flex-col items-end">
-                  <p className="text-xs text-gray-700">
-                    {new Date(post.date_posted).toLocaleDateString()}
-                  </p>
-                  <p className="text-xs text-gray-700">
-                    {new Date(post.date_posted).toLocaleTimeString()}
-                  </p>
-                </div>
-              </div>
-              <p className="mt-2 text-sm ">{post.content}</p>
-              <div className="mt-5 flex justify-between">
-                <Button
-                  onClick={handleBack}
-                  className="px-5 py-1 text-gray-500 bg-gray-300 font-bold "
-                >
-                  Back
-                </Button>
-                <div className="flex gap-2 items-center">
-                  {post.user_id === currentUser?.id && (
-                    <div className="flex justify-between">
-                      <Button
-                        onClick={() => setEditPostModalOpen(true)}
-                        className="px-5 py-1 font-bold text-gray-100 bg-gray-500"
+            <Card className="w-150 m-auto" key={post.id}>
+              <Button
+                onClick={() => navigate("/posts")}
+                variant="ghost"
+                className="w-fit"
+              >
+                <ArrowLeft />
+                Back to feed
+              </Button>
+              <CardHeader>
+                <CardTitle className="text-3xl font-bold">
+                  {post.title}
+                </CardTitle>
+                <CardDescription className="flex items-center justify-between">
+                  <div className="flex items-center gap-1">
+                    <img
+                      src={`${mainApi.defaults.baseURL}${post.author?.image_path}`}
+                      alt={post.author?.username}
+                      className="w-15 h-15 rounded-full object-cover"
+                    />
+                    <div>
+                      <Link
+                        className="hover:underline text-foreground"
+                        variant="link"
                       >
-                        Edit
-                      </Button>
-                      <Button
-                        onClick={() => setOpenDeleteModal(true)}
-                        className="font-bold px-5 py-1 text-red-500 bg-red-200 "
-                      >
-                        Delete
-                      </Button>
+                        {post.author.username}
+                      </Link>
+                      <p className="text-xs">
+                        {new Date(post.date_posted).toLocaleDateString()}
+                      </p>
                     </div>
-                  )}
+                  </div>
+                  <div className="flex gap-2 items-center">
+                    {post.user_id === currentUser?.id && (
+                      <div className="flex gap-2">
+                        <Button
+                          onClick={() => setEditPostModalOpen(true)}
+                          variant="outline"
+                        >
+                          <Edit />
+                          Edit
+                        </Button>
+                        <Button
+                          onClick={() => setOpenDeleteModal(true)}
+                          variant="destructive"
+                        >
+                          <Trash />
+                          Delete
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                </CardDescription>
+              </CardHeader>
+              <CardContent>{post.content}</CardContent>
+              <section className="m-2 border-y border-border py-10">
+                <CardTitle className="text-xl font-semibold">
+                  Comments
+                </CardTitle>
+                <div className="flex flex-col gap-3">
+                  <Textarea placeholder="Write a comment..." />
+                  <Button className="w-fit self-end">Post Comment</Button>
                 </div>
-              </div>
-            </div>
+              </section>
+              <section className="m-2">
+                <div className="flex items-center gap-1">
+                  <img
+                    src={commentPic}
+                    alt={post.author?.username}
+                    className="w-15 h-15 rounded-full object-cover"
+                  />
+                  <div>
+                    <Link
+                      className="hover:underline text-foreground"
+                      variant="link"
+                    >
+                      h4cker-254
+                    </Link>
+                    <p className="text-xs">
+                      {new Date(post.date_posted).toLocaleDateString()}
+                    </p>
+                  </div>
+                </div>
+              </section>
+            </Card>
           </div>
         )}
       </div>
