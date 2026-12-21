@@ -12,11 +12,12 @@ import {
   CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Field, FieldLabel, FieldGroup } from "@/components/ui/field";
+import DevLog from "./DevLog.jsx";
+import { ArrowRight } from "lucide-react";
 export default function Login({
   setOpenMessageModal,
   setStateMessage,
@@ -53,10 +54,11 @@ export default function Login({
   return (
     <div className="mt-10 flex justify-center items-center bg-background text-foreground">
       <Card className="w-full max-w-[90%] sm:max-w-sm">
-        <CardHeader>
-          <CardTitle>Login.</CardTitle>
-          <CardDescription>
-            Login to continue using your brevity account.
+        <CardHeader className="w-full flex flex-col items-center">
+          <DevLog/>
+          <CardTitle className='text-4xl mt-6'>Welcome back.</CardTitle>
+          <CardDescription className=' text-center'>
+            Log in to write posts, save bookmarks, and join discussions.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -111,7 +113,7 @@ export default function Login({
               </Field>
             </FieldGroup>
 
-            <CardFooter className="mt-3">
+            <div className="mt-3">
               <div className="flex flex-col w-full">
                 <div className="flex justify-between p-2">
                   <Button
@@ -126,7 +128,7 @@ export default function Login({
                     variant="default"
                     disabled={password.length < 8 || email == ""}
                   >
-                    Submit
+                    Login <ArrowRight/>
                   </Button>
                 </div>
                 <CardAction>
@@ -138,7 +140,7 @@ export default function Login({
                   </Link>
                 </CardAction>
               </div>
-            </CardFooter>
+            </div>
           </form>
         </CardContent>
       </Card>
