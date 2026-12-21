@@ -6,7 +6,9 @@ import Error from "./Error.jsx";
 import EditPost from "./EditPost.jsx";
 import DeleteModal from "./DeleteModal.jsx";
 import { useCurrentUser } from "../UserContext.jsx";
-import { commentPic } from "/home/h4cker/Desktop/Projects/fastapi-course/frontend/src/assets/image-2.jpg";
+
+import codPic from "/home/h4cker/Desktop/Projects/fastapi-course/frontend/src/assets/image-1.jpg";
+import commentPic from "/home/h4cker/Desktop/Projects/fastapi-course/frontend/src/assets/image-2.jpg";
 import {
   Card,
   CardContent,
@@ -16,6 +18,7 @@ import {
 } from "@/components/ui/card.jsx";
 import { ArrowLeft, Edit, Trash } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea.jsx";
+import { Badge } from "@/components/ui/badge";
 
 export default function Post({
   setStateMessage,
@@ -158,22 +161,62 @@ export default function Post({
                   <Button className="w-fit self-end">Post Comment</Button>
                 </div>
               </section>
-              <section className="m-2">
-                <div className="flex items-center gap-1">
+              <section className="m-2 flex flex-col gap-5">
+                <div className="flex gap-1">
                   <img
                     src={commentPic}
                     alt={post.author?.username}
                     className="w-15 h-15 rounded-full object-cover"
                   />
                   <div>
-                    <Link
-                      className="hover:underline text-foreground"
-                      variant="link"
-                    >
-                      h4cker-254
-                    </Link>
-                    <p className="text-xs">
-                      {new Date(post.date_posted).toLocaleDateString()}
+                    <div className="flex gap-1">
+                      <Link
+                        className="hover:underline text-foreground font-semibold"
+                        variant="link"
+                      >
+                        h4cker-254
+                      </Link>
+                      <Badge className="bg-gray-200 text-gray-700">
+                        1 hour ago
+                      </Badge>
+                    </div>
+                    <p className="text-muted-foreground mt-2 ">
+                      Fastapi has completely changed how i build apis. the
+                      automatic documentation, type hints, and async support
+                      make development so much faster. plus, the performance is
+                      incredible! Fastapi has completely changed how i build
+                      apis. the automatic documentation, type hints, and async
+                      support make development so much faster. plus, the
+                      performance is incredible!
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-1">
+                  <img
+                    src={codPic}
+                    alt={post.author?.username}
+                    className="w-15 h-15 rounded-full object-cover"
+                  />
+                  <div>
+                    <div className="flex gap-1">
+                      <Link
+                        className="hover:underline text-foreground font-semibold"
+                        variant="link"
+                      >
+                        c.o.d.l.a.w
+                      </Link>
+                      <Badge className="bg-gray-200 text-gray-700">
+                        1 hour ago
+                      </Badge>
+                    </div>
+                    <p className="text-muted-foreground mt-2 ">
+                      This was written by a viewer and definitely not by me... i
+                      mean him. totally not written by him, but by me... a real
+                      viewer. seriously, check out his channel for amazing
+                      python content.This was written by a viewer and definitely
+                      not by me... i mean him. totally not written by him, but
+                      by me... a real viewer. seriously, check out his channel
+                      for amazing python content.\
                     </p>
                   </div>
                 </div>

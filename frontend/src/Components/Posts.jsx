@@ -106,9 +106,9 @@ export default function Posts({
                             className="w-15 h-15 rounded-full object-cover"
                           />
                         </div>
-                        <div>
+                        <div className="flex flex-col justify-start">
                           <CardTitle>
-                            <Button variant="link">
+                            <Button variant="link" className=' p-0'>
                               <Link to={`/posts/${post.id}`}>{post.title}</Link>
                             </Button>
                           </CardTitle>

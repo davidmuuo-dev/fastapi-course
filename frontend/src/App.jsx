@@ -77,7 +77,7 @@ function App() {
     fetchUser();
   }, [fetchUser]);
   return (
-    <div className="min-h-dvh relative min-w-dvh  bg-background text-foreground">
+    <div className="max-h-screen relative max-w-screen  bg-background text-foreground">
       <RequestMessage
         state={state}
         stateMessage={stateMessage}

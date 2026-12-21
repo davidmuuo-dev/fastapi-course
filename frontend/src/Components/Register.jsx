@@ -16,6 +16,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import DevLog from "./DevLog";
+import { ThemeToggle } from "./ThemeToggle";
 export default function Register({
   setStateMessage,
   setOpenMessageModal,
@@ -54,10 +55,11 @@ export default function Register({
   };
   return (
     <div className="mt-10 flex justify-center items-center bg-background text-foreground">
-      <Card className="w-full max-w-[70%] sm:max-w-sm">
+      <Card className="w-full max-w-[70%] sm:max-w-sm relative">
+        <div className="absolute top-2 right-2"><ThemeToggle/></div>
         <CardHeader className="w-full flex flex-col items-center">
           <DevLog/>
-          <CardTitle className='text-4xl mt-6'>Join us.</CardTitle>
+          <CardTitle className='text-4xl mt-6 text-center'>Join us.</CardTitle>
           <CardDescription  className='text-center'>
             Create an account to write posts, save bookmarks, and join discussions.
           </CardDescription>

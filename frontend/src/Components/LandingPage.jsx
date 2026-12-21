@@ -32,33 +32,36 @@ import DevLog from "./DevLog";
 export default function LandingPage() {
   return (
     <div>
-      <div className="flex  justify-around m-auto items-baseline w-[96%] sm:[75%] sm:max-w-350">
-        <DevLog/>
-        <DropdownMenu>
-          <DropdownMenuTrigger>
-            <Button className="sm:hidden" variant="icon">
-              <Menu />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
-            <DropdownMenuItem>
-              <Link to="/login" className="size-full">
-                Login
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Link to="/register" className="size-full">
-                Register
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Link to="/posts" className="size-full">
-                Posts
-              </Link>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+      <div className="flex  justify-between  items-baseline  w-screen mt-2">
+        <DevLog />
+        <div className="sm:hidden">
+          <DropdownMenu>
+            <DropdownMenuTrigger>
+              <Button className="sm:hidden size-3xl" variant="icon">
+                <Menu />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+              <DropdownMenuItem>
+                <Link to="/login" className="size-full">
+                  Login
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Link to="/register" className="size-full">
+                  Register
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Link to="/posts" className="size-full">
+                  Posts
+                </Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <ThemeToggle />
+        </div>
         <div className="sm:flex justify-between items-center gap-2 hidden ">
           <Button variant="ghost">
             <Link to="/login">Login</Link>
@@ -144,7 +147,7 @@ export default function LandingPage() {
             <img
               src={image1}
               alt="FastAPI"
-              className="object-cover rounded-2xl w-50"
+              className="object-cover rounded-2xl w-20 md:w-50"
             />
             <div>
               <Button className="bg-success/50 my-2">Guides</Button>
@@ -164,7 +167,7 @@ export default function LandingPage() {
             <img
               src={image2}
               alt="FastAPI"
-              className="object-cover rounded-2xl w-50"
+              className="object-cover rounded-2xl w-20 md:w-50"
             />
             <div>
               <Button className="bg-success/50 my-2">Security</Button>

@@ -18,6 +18,7 @@ import {
 import { Field, FieldLabel, FieldGroup } from "@/components/ui/field";
 import DevLog from "./DevLog.jsx";
 import { ArrowRight } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle.jsx";
 export default function Login({
   setOpenMessageModal,
   setStateMessage,
@@ -53,10 +54,11 @@ export default function Login({
   }
   return (
     <div className="mt-10 flex justify-center items-center bg-background text-foreground">
-      <Card className="w-full max-w-[70%] sm:max-w-sm">
+      <Card className="w-full max-w-[70%] sm:max-w-sm relative">
+        <div className="absolute top-2 right-2"><ThemeToggle/></div>
         <CardHeader className="w-full flex flex-col items-center">
           <DevLog/>
-          <CardTitle className='text-4xl mt-6'>Welcome back.</CardTitle>
+          <CardTitle className='text-4xl mt-6 text-center'>Welcome back.</CardTitle>
           <CardDescription className=' text-center'>
             Log in to write posts, save bookmarks, and join discussions.
           </CardDescription>
