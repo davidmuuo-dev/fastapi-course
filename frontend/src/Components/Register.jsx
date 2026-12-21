@@ -3,19 +3,19 @@ import { Button } from "@/components/ui/button";
 import { Link, useNavigate } from "react-router";
 import mainApi from "../APIs";
 import { getError } from "./utils/getError";
-import { Eye } from "lucide-react";
+import { ArrowRight, Eye } from "lucide-react";
 import { EyeOff } from "lucide-react";
 import {
   Card,
   CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import DevLog from "./DevLog";
 export default function Register({
   setStateMessage,
   setOpenMessageModal,
@@ -54,11 +54,12 @@ export default function Register({
   };
   return (
     <div className="mt-10 flex justify-center items-center bg-background text-foreground">
-      <Card className="w-full max-w-[90%] sm:max-w-sm">
-        <CardHeader>
-          <CardTitle>Register</CardTitle>
-          <CardDescription>
-            Create an account to start using Brevity.
+      <Card className="w-full max-w-[70%] sm:max-w-sm">
+        <CardHeader className="w-full flex flex-col items-center">
+          <DevLog/>
+          <CardTitle className='text-4xl mt-6'>Join us.</CardTitle>
+          <CardDescription  className='text-center'>
+            Create an account to write posts, save bookmarks, and join discussions.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -147,7 +148,7 @@ export default function Register({
               )}
             </div>
 
-            <CardFooter className="mt-3 flex flex-col">
+            <div className="mt-5 flex flex-col">
               <div className="flex justify-between w-full">
                 <Button
                   onClick={() => navigate("/")}
@@ -164,7 +165,7 @@ export default function Register({
                     password.length < 8
                   }
                 >
-                  Submit
+                  Create <ArrowRight/>
                 </Button>
               </div>
               <CardAction>
@@ -172,7 +173,7 @@ export default function Register({
                   Already have an account?
                 </Link>
               </CardAction>
-            </CardFooter>
+            </div>
           </form>
         </CardContent>
       </Card>

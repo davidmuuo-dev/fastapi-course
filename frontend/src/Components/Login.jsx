@@ -53,7 +53,7 @@ export default function Login({
   }
   return (
     <div className="mt-10 flex justify-center items-center bg-background text-foreground">
-      <Card className="w-full max-w-[90%] sm:max-w-sm">
+      <Card className="w-full max-w-[70%] sm:max-w-sm">
         <CardHeader className="w-full flex flex-col items-center">
           <DevLog/>
           <CardTitle className='text-4xl mt-6'>Welcome back.</CardTitle>
