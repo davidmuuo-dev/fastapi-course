@@ -18,6 +18,7 @@ import {
 } from "@/components/motion/tabs";
 import MyPosts from "./MyPosts";
 import BookMarks from "./BookMarks";
+import Header from "./Header";
 
 export default function Posts({
   posts,
@@ -62,6 +63,7 @@ export default function Posts({
         </div>
       ) : (
         <>
+        <Header/>
           <Tabs
             className="self-start mt-5"
             defaultValue="latestPosts"

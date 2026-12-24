@@ -1,18 +1,27 @@
 import { useEffect, useState } from "react";
 import { useCurrentUser } from "../UserContext.jsx";
-import { Button } from "@/components/motion/button/base";
-import { Terminal, Search, ArrowRight, CircleX } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Terminal, Search, CircleX, Menu } from "lucide-react";
 import { useNavigate } from "react-router";
 import { ThemeToggle } from "./ThemeToggle.jsx";
-import { Input } from "@/components/motion/input";
-
-export default function Header({ setNewPostOpen }) {
+import { Input } from "@/components/ui/input";
+import DataPopup from "./NewPost.jsx";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu.jsx";
+export default function Header() {
   const { currentUser, fetchUser, logout } = useCurrentUser();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
   useEffect(() => {
     fetchUser();
   }, [fetchUser]);
+
   return (
     <header className="flex items-center justify-between border-b border-border">
       <div className="flex items-center gap-0.5">
@@ -26,58 +35,109 @@ export default function Header({ setNewPostOpen }) {
         {currentUser ? (
           <>
             <div className="flex gap-2 items-center justify-center">
-              <Input
-                placeholder="Search posts here..."
-                value={searchTerm}
-                onChange={setSearchTerm}
-                leftIcon={<Search />}
-                rightIcon={
-                  <Button
-                    onClick={() => setSearchTerm("")}
-                    size="icon"
-                    variant="outline"
-                  >
-                    <CircleX />
-                  </Button>
-                }
-              />
+              <div className="flex relative">
+                <Input
+                  placeholder="Search posts here..."
+                  value={searchTerm}
+                  onChange={(e) => {
+                    setSearchTerm(e.target.value);
+                  }}
+                />
+                <Button
+                  onClick={() => setSearchTerm("")}
+                  size="icon"
+                  variant="icon"
+                  className="absolute top-0 right-0"
+                >
+                  <CircleX />
+                </Button>
+              </div>
               <Button
                 onClick={() => console.log(searchTerm)}
                 disabled={searchTerm === ""}
-                variant="primary"
-                size="md"
+                variant="outline"
+                size="icon"
               >
-                Search <ArrowRight />
+                <Search />
               </Button>
             </div>
-            <Button
-              onClick={() => {
-                navigate("/");
-              }}
-              variant="ghost"
-            >
-              Home
-            </Button>
-            <Button
-              onClick={() => navigate("/account")}
-              type="button"
-              variant="ghost"
-            >
-              {currentUser.email}
-            </Button>
+            <div className="sm:hidden">
+              <DropdownMenu className='size-fit'>
+                <DropdownMenuTrigger>
+                  <Button className="sm:hidden size-3xl" variant="icon">
+                    <Menu />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuGroup>
+                  <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+                  <DropdownMenuItem>
+                    <Button
+                      onClick={() => {
+                        navigate("/posts");
+                      }}
+                      variant="ghost"
+                    >
+                      Home
+                    </Button>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Button
+                      onClick={() => navigate("/account")}
+                      type="button"
+                      variant="ghost"
+                    >
+                      Account
+                    </Button>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <DataPopup />
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Button
+                      onClick={() => {
+                        logout();
+                      }}
+                      variant="ghost"
+                    >
+                      Logout
+                    </Button>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <ThemeToggle />
+                  </DropdownMenuItem>
+                  </DropdownMenuGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
 
-            <Button onClick={() => setNewPostOpen(true)} variant="ghost">
-              New Post
-            </Button>
-            <Button
-              onClick={() => {
-                logout();
-              }}
-              variant="ghost"
-            >
-              Logout
-            </Button>
-            <ThemeToggle />
+            <div className="sm:flex justify-between items-center gap-2 hidden ">
+              <Button
+                onClick={() => {
+                  navigate("/posts");
+                }}
+                variant="ghost"
+              >
+                Home
+              </Button>
+              <Button
+                onClick={() => navigate("/account")}
+                type="button"
+                variant="ghost"
+              >
+                {currentUser.email}
+              </Button>
+              <DataPopup />
+              <Button
+                onClick={() => {
+                  logout();
+                }}
+                variant="ghost"
+              >
+                Logout
+              </Button>
+              <ThemeToggle />
+            </div>
           </>
         ) : (
           <div className="flex gap-2">

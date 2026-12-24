@@ -6,7 +6,6 @@ import { Route } from "react-router";
 import Posts from "./Components/Posts.jsx";
 import Post from "./Components/Post.jsx";
 import Error from "./Components/Error.jsx";
-import NewPost from "./Components/NewPost.jsx";
 import RequestMessage from "./Components/RequestMessage.jsx";
 import Register from "./Components/Register.jsx";
 import Login from "./Components/Login.jsx";
@@ -19,8 +18,6 @@ import { useSuccessContext } from "./Components/utils/SuccessMessageContext.jsx"
 import LandingPage from "./Components/LandingPage";
 
 function App() {
-  const [newPostOpen, setNewPostOpen] = useState(false);
-//  const [loginStatus, setLoginStatus] = useState(true);
   const {
     openMessageModal,
     setOpenMessageModal,
@@ -85,22 +82,6 @@ function App() {
         setOpenMessageModal={setOpenMessageModal}
         deleteModal={deleteModal}
       />
-      <NewPost
-        setStateMessage={setStateMessage}
-        setState={setState}
-        openMessageModal={openMessageModal}
-        setOpenMessageModal={setOpenMessageModal}
-        getPosts={getPosts}
-        newPostOpen={newPostOpen}
-        setNewPostOpen={setNewPostOpen}
-      />
-
-      {//<Header
-       // loginStatus={loginStatus}
-        //setLoginStatus={setLoginStatus}
-       // setNewPostOpen={setNewPostOpen}
-      ///>
-      }
       <Routes>
         <Route path="/" element={<LandingPage />}></Route>
 
