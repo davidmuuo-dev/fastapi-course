@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
-import { Heart, ThumbsDown, MessageCircleMore, Send,Bookmark } from "lucide-react";
+import {
+  Heart,
+  ThumbsDown,
+  MessageCircleMore,
+  Send,
+  Bookmark,
+} from "lucide-react";
 import {
   Card,
   CardDescription,
@@ -9,7 +15,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import blogImg from "/home/h4cker/Desktop/Projects/fastapi-course/frontend/src/assets/blog.jpg";
 import {
   Tabs,
   TabsContent,
@@ -19,6 +24,7 @@ import {
 import MyPosts from "./MyPosts";
 import BookMarks from "./BookMarks";
 import Header from "./Header";
+import mainApi from "@/APIs";
 
 export default function Posts({
   posts,
@@ -29,7 +35,7 @@ export default function Posts({
 }) {
   const [like, setLike] = useState(true);
   const [dislike, setDisLike] = useState(false);
-  const [bookmarked,setBookmarked] = useState(false)
+  const [bookmarked, setBookmarked] = useState(false);
   const limit = 10;
 
   // Fetch the first batch on mount
@@ -63,7 +69,7 @@ export default function Posts({
         </div>
       ) : (
         <>
-        <Header/>
+          <Header />
           <Tabs
             className="self-start mt-5"
             defaultValue="latestPosts"
@@ -93,12 +99,15 @@ export default function Posts({
                       className="relative  w-full  pt-0"
                       size="lg"
                     >
-                      <div className="absolute inset-0 z-10 aspect-video bg-black/5" />
                       <img
-                        src={blogImg}
-                        alt="Event cover"
-                        className="relative z-20 aspect-video w-full object-cover   dark:brightness-80"
-                      />
+                  src={
+                    post.cover_photo_path.startsWith("http")
+                      ? post.cover_photo_path
+                      : `${mainApi.defaults.baseURL}${post.cover_photo_path}`
+                  }
+                  className="relative z-20 aspect-video w-full object-cover dark:brightness-80"
+                  alt={post.title}
+                />
 
                       <CardHeader className="flex gap-2">
                         <div className="shrink-0">
@@ -110,7 +119,7 @@ export default function Posts({
                         </div>
                         <div className="flex flex-col justify-start">
                           <CardTitle>
-                            <Button variant="link" className=' p-0'>
+                            <Button variant="link" className=" p-0">
                               <Link to={`/posts/${post.id}`}>{post.title}</Link>
                             </Button>
                           </CardTitle>
@@ -157,7 +166,16 @@ export default function Posts({
                           <Button type="button" variant="icon">
                             <Send className="text-xl stroke-1" />
                           </Button>
-                          <Button onClick={() => setBookmarked(true)} variant="icon">{bookmarked ? <Bookmark className="text-xl stroke-1 fill-secondary-foreground stroke-muted-foreground" /> : <Bookmark className="text-xl stroke-1" />}</Button>
+                          <Button
+                            onClick={() => setBookmarked(true)}
+                            variant="icon"
+                          >
+                            {bookmarked ? (
+                              <Bookmark className="text-xl stroke-1 fill-secondary-foreground stroke-muted-foreground" />
+                            ) : (
+                              <Bookmark className="text-xl stroke-1" />
+                            )}
+                          </Button>
                         </div>
                       </CardFooter>
                     </Card>
@@ -183,13 +201,17 @@ export default function Posts({
                   )}
                 </div>
               </TabsContent>
-              <TabsContent 
-                className="w-full flex flex-col gap-3" value='myPosts'>
-                <MyPosts  />
+              <TabsContent
+                className="w-full flex flex-col gap-3"
+                value="myPosts"
+              >
+                <MyPosts />
               </TabsContent>
-              <TabsContent 
-                className="w-full flex flex-col gap-3" value='bookmarks'>
-                <BookMarks  />
+              <TabsContent
+                className="w-full flex flex-col gap-3"
+                value="bookmarks"
+              >
+                <BookMarks />
               </TabsContent>
             </div>
           </Tabs>

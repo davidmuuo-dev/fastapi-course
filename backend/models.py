@@ -43,8 +43,18 @@ class Post(Base):
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
     likes: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    coverphoto_file: Mapped[str | None] = mapped_column(
+            String(200), nullable=True, default=None
+        )
+    tags: Mapped[str] = mapped_column(String(20),default='',server_default='')
     author: Mapped[User] = relationship(back_populates="posts")
 
+    @property
+    def cover_photo_path(self) -> str:
+        if self.coverphoto_file:
+            return f"{settings.endpoint_url}/posts/{self.coverphoto_file}"
+        return "/static/posts/default_post.jpg"
+    
 
 class PasswordResetToken(Base):
     __tablename__ = "password_reset_tokens"

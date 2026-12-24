@@ -62,50 +62,53 @@ export default function Header() {
               </Button>
             </div>
             <div className="sm:hidden">
-              <DropdownMenu className='size-fit'>
+              <DropdownMenu className="size-fit">
                 <DropdownMenuTrigger>
-                  <Button className="sm:hidden size-3xl" variant="icon">
-                    <Menu />
-                  </Button>
+                  render=
+                  {
+                    <Button className="sm:hidden size-3xl" variant="icon">
+                      <Menu />
+                    </Button>
+                  }
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
                   <DropdownMenuGroup>
-                  <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
-                  <DropdownMenuItem>
-                    <Button
-                      onClick={() => {
-                        navigate("/posts");
-                      }}
-                      variant="ghost"
-                    >
-                      Home
-                    </Button>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <Button
-                      onClick={() => navigate("/account")}
-                      type="button"
-                      variant="ghost"
-                    >
-                      Account
-                    </Button>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <DataPopup />
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <Button
-                      onClick={() => {
-                        logout();
-                      }}
-                      variant="ghost"
-                    >
-                      Logout
-                    </Button>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <ThemeToggle />
-                  </DropdownMenuItem>
+                    <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+                    <DropdownMenuItem>
+                      <Button
+                        onClick={() => {
+                          navigate("/posts");
+                        }}
+                        variant="ghost"
+                      >
+                        Home
+                      </Button>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <Button
+                        onClick={() => navigate("/account")}
+                        type="button"
+                        variant="ghost"
+                      >
+                        Account
+                      </Button>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <DataPopup />
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <Button
+                        onClick={() => {
+                          logout();
+                        }}
+                        variant="ghost"
+                      >
+                        Logout
+                      </Button>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <ThemeToggle />
+                    </DropdownMenuItem>
                   </DropdownMenuGroup>
                 </DropdownMenuContent>
               </DropdownMenu>

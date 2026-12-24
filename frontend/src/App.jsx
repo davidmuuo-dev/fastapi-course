@@ -1,6 +1,6 @@
 import "./App.css";
 import { useCallback, useEffect, useState } from "react";
-import { Routes } from "react-router";
+import { Routes, useNavigate } from "react-router";
 import { Route } from "react-router";
 //import Header from "./Components/Header.jsx";
 import Posts from "./Components/Posts.jsx";
@@ -35,7 +35,7 @@ function App() {
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
-
+  const navigate = useNavigate()
   const getPosts = useCallback(async (skip = 0, limit = 10) => {
     if (skip === 0) {
       setLoading(true);
@@ -47,7 +47,9 @@ function App() {
       const response = await mainApi.get("/posts/", {
         params: { skip, limit },
       });
-
+      if (response.status === 403 || response.status === 401){
+        navigate('login')
+      }
       if (skip === 0) {
         setPosts(response.data.posts);
       } else {

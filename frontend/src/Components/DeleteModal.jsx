@@ -14,6 +14,7 @@ import {
   AlertDialogAction,
 } from "@/components/ui/alert-dialog.jsx";
 import { Trash2Icon } from "lucide-react";
+import { useNavigate } from "react-router";
 export default function DeleteModal({
   openDeleteModal,
   setOpenDeleteModal,
@@ -25,6 +26,7 @@ export default function DeleteModal({
   const handleCloseModal = () => {
     setOpenDeleteModal(false);
   };
+  const navigate = useNavigate()
   const handleDelete = async () => {
     try {
       // eslint-disable-next-line no-unused-vars
@@ -33,7 +35,7 @@ export default function DeleteModal({
       setState("success");
       setOpenDeleteModal(false);
       setOpenMessageModal(true);
-      window.location = "/";
+      navigate('/posts')
     } catch (error) {
       const errorMessage = getError(error);
 

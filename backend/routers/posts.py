@@ -2,13 +2,25 @@ from typing import Annotated  # noqa: EXE002
 
 import models
 from auth import currentUser
+from botocore.exceptions import BotoCoreError, ClientError
 from config import settings
 from database import get_db
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import (
+    APIRouter,
+    Depends,
+    File,
+    Form,
+    HTTPException,
+    Query,
+    UploadFile,
+    status,
+)
+from image_utils import process_post_coverphoto, upload_photocover
 from schemas import PaginatedPostsResponse, PostCreate, PostResponse, PostUpdate
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
+from starlette.concurrency import run_in_threadpool
 
 router = APIRouter()
 
@@ -16,13 +28,16 @@ router = APIRouter()
 # --------------------------------
 # Getting home / posts endpoint
 # -------------------------------
-@router.get("", response_model=PaginatedPostsResponse)
 @router.get("/", response_model=PaginatedPostsResponse)
 async def home_page(
     db: Annotated[AsyncSession, Depends(get_db)],
+    current_user:currentUser,
     skip: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=100)] = settings.posts_per_page,
+    
 ):
+    if not currentUser:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,detail='You are not supposed to view this page without logging in.')
     count_result = await db.execute(select(func.count()).select_from(models.Post))
     total = count_result.scalar() or 0
     result = await db.execute(
@@ -99,14 +114,46 @@ async def get_post(post_id: int, db: Annotated[AsyncSession, Depends(get_db)]):
 # -------------------------------
 @router.post("", response_model=PostResponse, status_code=status.HTTP_201_CREATED)
 async def create_post(
-    post: PostCreate,
     current_user: currentUser,
     db: Annotated[AsyncSession, Depends(get_db)],
+    title: Annotated[str, Form(min_length=3, max_length=150)],
+    content: Annotated[str, Form(min_length=1)],
+    tags: Annotated[str | None, Form()] = None,
+    coverphoto: Annotated[UploadFile | None, File()] = None,
+
+
 ):
+    photo = await coverphoto.read()
+    if len(photo) > settings.max_upload_size_bytes:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"File is too large. Maximum size is {settings.max_upload_size_bytes // (1024 * 1024)}MB",
+        )
+    try:
+        processed_bytes, coverphoto = await run_in_threadpool(
+            process_post_coverphoto, photo
+        )
+    except ValueError as err:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid image file. Please upload a valid image (JPEG, PNG, GIF, WebP).",
+        ) from err
+
+
+    try:
+        await upload_photocover(processed_bytes, coverphoto)
+    except (ClientError, BotoCoreError) as err:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to upload file. Please try again.",
+        ) from err
+    
     new_post = models.Post(
-        title=post.title.capitalize(),
-        content=post.content.capitalize(),
+        title=title.capitalize(),
+        content=content.capitalize(),
+        tags = tags,
         user_id=current_user.id,
+        coverphoto_file = coverphoto
     )
     db.add(new_post)
     await db.commit()

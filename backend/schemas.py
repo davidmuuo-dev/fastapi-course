@@ -34,7 +34,7 @@ class PostBase(BaseModel):
 
 
 class PostCreate(PostBase):
-    pass
+    tags:str
 
 
 class PostUpdate(BaseModel):
@@ -48,6 +48,9 @@ class PostResponse(PostBase):
     user_id: int
     date_posted: datetime
     author: UserPublic
+    tags:str
+    coverphoto_file:str | None
+    cover_photo_path: str | None
 
 class Token(BaseModel):
     access_token:str

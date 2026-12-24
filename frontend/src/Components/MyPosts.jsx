@@ -7,10 +7,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import blogImg from "/home/h4cker/Desktop/Projects/fastapi-course/frontend/src/assets/blog.jpg";
 import { Heart, ThumbsDown, MessageCircleMore, Send } from "lucide-react";
 
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 export default function MyPosts() {
   const [myPosts, setMyPosts] = useState([]);
@@ -20,6 +19,7 @@ export default function MyPosts() {
   const [like, setLike] = useState(true);
   const [dislike, setDisLike] = useState(false);
   const limit = 10;
+  const navigate = useNavigate()
   const getPosts = useCallback(async (skip = 0, limit = 10) => {
     if (skip === 0) {
       setLoading(true);
@@ -31,6 +31,9 @@ export default function MyPosts() {
       const response = await mainApi.get("/posts/myPosts", {
         params: { skip, limit },
       });
+      if (response.status === 401){
+        navigate('/login')
+      }
       if (skip === 0) {
         setMyPosts(response.data.posts);
       } else {
@@ -46,21 +49,18 @@ export default function MyPosts() {
 
       setHasMore(response.data.has_more);
     } catch (error) {
-     console.error(error.response)
-      
+      console.error(error.response);
     } finally {
       setLoading(false);
       setLoadingMore(false);
     }
   }, []);
 
-  useEffect(
-    () => getPosts,[getPosts]
-  )
+  useEffect(() => getPosts, [getPosts]);
 
   return (
     <div className="relative">
-              {loading ? (
+      {loading ? (
         <div className="flex items-start justify-center min-h-screen w-full">
           <svg
             className="fill-sky-500 text-5xl w-12 h-12"
@@ -88,11 +88,14 @@ export default function MyPosts() {
           {myPosts.map((post) => {
             return (
               <Card key={post.id} className="relative  w-full  pt-0" size="lg">
-                <div className="absolute inset-0 z-10 aspect-video bg-black/5" />
                 <img
-                  src={blogImg}
-                  alt="Event cover"
-                  className="relative z-20 aspect-video w-full object-cover   dark:brightness-80"
+                  src={
+                    post.cover_photo_path.startsWith("http")
+                      ? post.cover_photo_path
+                      : `${mainApi.defaults.baseURL}${post.cover_photo_path}`
+                  }
+                  className="relative z-20 aspect-video w-full object-cover dark:brightness-80"
+                  alt={post.title}
                 />
 
                 <CardHeader className="flex gap-2">

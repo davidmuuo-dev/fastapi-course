@@ -150,6 +150,15 @@ export default function Post({
                     )}
                   </div>
                 </CardDescription>
+                <img
+                  src={
+                    post.cover_photo_path.startsWith("http")
+                      ? post.cover_photo_path
+                      : `${mainApi.defaults.baseURL}${post.cover_photo_path}`
+                  }
+                  className="relative z-20 aspect-video w-full object-cover dark:brightness-80"
+                  alt={post.title}
+                />
               </CardHeader>
               <CardContent>{post.content}</CardContent>
               <section className="m-2 border-y border-border py-10">
