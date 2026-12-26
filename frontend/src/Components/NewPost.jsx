@@ -34,12 +34,13 @@ import {
   SelectValue,
   SelectLabel,
 } from "@/components/ui/select";
+import { useCurrentUser } from "@/UserContext";
+import { useNavigate } from "react-router";
 export default function DataPopup({
   setStateMessage,
   setOpenMessageModal,
   getPosts,
   setState,
-  setNewPostOpen,
 }) {
   const newPost = useRef(null);
   const items = [
@@ -47,6 +48,8 @@ export default function DataPopup({
     { label: "Developers", value: "developers" },
     { label: "Cybersecurity", value: "cybersecurity" },
   ];
+  const navigate = useNavigate();
+  const { fetchUser } = useCurrentUser();
   const [fileItems, setFileItems] = useState([]);
   const [coverPhoto, setCoverPhoto] = useState(null); // Holds the actual File for your form submit
   const previewUrl = coverPhoto ? URL.createObjectURL(coverPhoto) : null;
@@ -66,10 +69,12 @@ export default function DataPopup({
       console.log([...formData.entries()]);
       const response = await mainApi.post("/posts", formData);
       setStateMessage(`Post ${response.statusText} Succesfully`);
-      setState("success");
-      setNewPostOpen(false);
       setOpenMessageModal(true);
+      setStateMessage("Login successful");
+      setState("basic");
+      fetchUser();
       getPosts();
+      navigate("/posts");
     } catch (error) {
       getError(error);
     }
