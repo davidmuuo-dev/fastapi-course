@@ -6,13 +6,16 @@ import { BrowserRouter } from "react-router";
 import { UserProvider } from "./UserContext";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SuccessMessageProvider } from "./Components/utils/SuccessMessageContext.jsx";
+import { PostsProvider } from "./Components/utils/PostsContext.jsx";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
       <UserProvider>
         <SuccessMessageProvider>
           <TooltipProvider>
-            <App />
+            <PostsProvider>
+              <App />
+            </PostsProvider>
           </TooltipProvider>
         </SuccessMessageProvider>
       </UserProvider>

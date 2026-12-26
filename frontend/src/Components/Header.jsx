@@ -34,8 +34,8 @@ export default function Header() {
       <div className="flex gap-2 p-1">
         {currentUser ? (
           <>
-            <div className="flex gap-2 items-center justify-center">
-              <div className="flex relative">
+            <div className=" gap-2 flex items-center justify-center">
+              <div className="hidden sm:flex relative">
                 <Input
                   placeholder="Search posts here..."
                   value={searchTerm}
@@ -61,16 +61,16 @@ export default function Header() {
                 <Search />
               </Button>
             </div>
-            <div className="sm:hidden">
+            <div className="sm:hidden flex gap-2 items-center justify-center">
               <DropdownMenu className="size-fit">
-                <DropdownMenuTrigger>
-                  render=
-                  {
+                <DropdownMenuTrigger
+                  render={
                     <Button className="sm:hidden size-3xl" variant="icon">
                       <Menu />
                     </Button>
                   }
-                </DropdownMenuTrigger>
+                />
+
                 <DropdownMenuContent>
                   <DropdownMenuGroup>
                     <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
@@ -87,15 +87,12 @@ export default function Header() {
                     <DropdownMenuItem>
                       <Button
                         onClick={() => navigate("/account")}
-                        type="button"
                         variant="ghost"
                       >
                         Account
                       </Button>
                     </DropdownMenuItem>
-                    <DropdownMenuItem>
-                      <DataPopup />
-                    </DropdownMenuItem>
+
                     <DropdownMenuItem>
                       <Button
                         onClick={() => {
@@ -112,6 +109,7 @@ export default function Header() {
                   </DropdownMenuGroup>
                 </DropdownMenuContent>
               </DropdownMenu>
+              <DataPopup />
             </div>
 
             <div className="sm:flex justify-between items-center gap-2 hidden ">

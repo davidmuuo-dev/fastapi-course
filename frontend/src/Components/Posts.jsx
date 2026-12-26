@@ -25,19 +25,18 @@ import MyPosts from "./MyPosts";
 import BookMarks from "./BookMarks";
 import Header from "./Header";
 import mainApi from "@/APIs";
+import { useCurrentUser } from "@/UserContext";
+import { useNavigate } from "react-router";
+import { usePostsContext } from "./utils/PostsContext.jsx";
 
-export default function Posts({
-  posts,
-  loading,
-  loadingMore = false,
-  getPosts,
-  hasMore = false,
-}) {
+export default function Posts() {
+  const { posts, loading, loadingMore, getPosts, hasMore } = usePostsContext();
   const [like, setLike] = useState(true);
   const [dislike, setDisLike] = useState(false);
   const [bookmarked, setBookmarked] = useState(false);
   const limit = 10;
-
+  const { currentUser } = useCurrentUser();
+  const navigate = useNavigate();
   // Fetch the first batch on mount
   useEffect(() => {
     getPosts(0, limit);
@@ -68,154 +67,164 @@ export default function Posts({
           </svg>
         </div>
       ) : (
-        <>
-          <Header />
-          <Tabs
-            className="self-start mt-5"
-            defaultValue="latestPosts"
-            variant="underline"
-          >
-            <div className="gap-2 mt-3 flex flex-col w-[95%] mx-auto max-w-200 items-center ">
-              <div className="self-start text-4xl font-bold text-foreground">
-                The Developer Feed
-              </div>
-              <div className="self-start text-lg text-muted-foreground">
-                Build notes, deep dives and lessons learned from other
-                developers.
-              </div>
-              <TabsList>
-                <TabsTrigger value="latestPosts">Latest</TabsTrigger>
-                <TabsTrigger value="myPosts">My Posts</TabsTrigger>
-                <TabsTrigger value="bookmarks">Bookmarks</TabsTrigger>
-              </TabsList>
-              <TabsContent
-                value="latestPosts"
-                className="w-full flex flex-col gap-3"
+        <div>
+          {currentUser ? (
+            <div>
+              <Header />
+              <Tabs
+                className="self-start mt-5"
+                defaultValue="latestPosts"
+                variant="underline"
               >
-                {posts.map((post) => {
-                  return (
-                    <Card
-                      key={post.id}
-                      className="relative  w-full  pt-0"
-                      size="lg"
-                    >
-                      <img
-                  src={
-                    post.cover_photo_path.startsWith("http")
-                      ? post.cover_photo_path
-                      : `${mainApi.defaults.baseURL}${post.cover_photo_path}`
-                  }
-                  className="relative z-20 aspect-video w-full object-cover dark:brightness-80"
-                  alt={post.title}
-                />
-
-                      <CardHeader className="flex gap-2">
-                        <div className="shrink-0">
+                <div className="gap-2 mt-3 flex flex-col w-[95%] mx-auto max-w-200 items-center ">
+                  <div className="self-start text-4xl font-bold text-foreground">
+                    The Developer Feed
+                  </div>
+                  <div className="self-start text-lg text-muted-foreground">
+                    Build notes, deep dives and lessons learned from other
+                    developers.
+                  </div>
+                  <TabsList>
+                    <TabsTrigger value="latestPosts">Latest</TabsTrigger>
+                    <TabsTrigger value="myPosts">My Posts</TabsTrigger>
+                    <TabsTrigger value="bookmarks">Bookmarks</TabsTrigger>
+                  </TabsList>
+                  <TabsContent
+                    value="latestPosts"
+                    className="w-full flex flex-col gap-3"
+                  >
+                    {posts.map((post) => {
+                      return (
+                        <Card
+                          key={post.id}
+                          className="relative  w-full  pt-0"
+                          size="lg"
+                        >
                           <img
-                            src={`http://localhost:8000${post.author?.image_path}`}
-                            alt={post.author?.username}
-                            className="w-15 h-15 rounded-full object-cover"
+                            src={
+                              post.cover_photo_path.startsWith("http")
+                                ? post.cover_photo_path
+                                : `${mainApi.defaults.baseURL}${post.cover_photo_path}`
+                            }
+                            className="relative z-20 aspect-video w-full object-cover dark:brightness-80"
+                            alt={post.title}
                           />
-                        </div>
-                        <div className="flex flex-col justify-start">
-                          <CardTitle>
-                            <Button variant="link" className=" p-0">
-                              <Link to={`/posts/${post.id}`}>{post.title}</Link>
-                            </Button>
-                          </CardTitle>
-                          <CardDescription className="line-clamp-2">
-                            {post.content}
-                          </CardDescription>
-                        </div>
-                      </CardHeader>
-                      <CardFooter className="flex justify-between">
-                        <div className="flex flex-col gap-1">
-                          <Link className="inline-block text-sm underline-offset-4 hover:underline font-bold">
-                            {post.author.username}
-                          </Link>
-                          <p className="text-xs text-muted-foreground">
-                            {new Date(post.date_posted).toLocaleDateString()}
-                          </p>
-                        </div>
-                        <div className="flex gap-3 items-center">
-                          <Button
-                            type="button"
-                            variant="icon"
-                            onClick={() => setLike((prev) => !prev)}
-                          >
-                            {like ? (
-                              <Heart className="text-xl stroke-1 fill-destructive stroke-destructive" />
-                            ) : (
-                              <Heart className="text-xl stroke-1" />
-                            )}
-                          </Button>
-                          <Button type="button" variant="icon">
-                            <MessageCircleMore className="text-xl stroke-1" />
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="icon"
-                            onClick={() => setDisLike((prev) => !prev)}
-                          >
-                            {dislike ? (
-                              <ThumbsDown className="text-xl stroke-1 fill-secondary-foreground stroke-muted-foreground" />
-                            ) : (
-                              <ThumbsDown className="text-xl stroke-1" />
-                            )}
-                          </Button>
-                          <Button type="button" variant="icon">
-                            <Send className="text-xl stroke-1" />
-                          </Button>
-                          <Button
-                            onClick={() => setBookmarked(true)}
-                            variant="icon"
-                          >
-                            {bookmarked ? (
-                              <Bookmark className="text-xl stroke-1 fill-secondary-foreground stroke-muted-foreground" />
-                            ) : (
-                              <Bookmark className="text-xl stroke-1" />
-                            )}
-                          </Button>
-                        </div>
-                      </CardFooter>
-                    </Card>
-                  );
-                })}
 
-                {/* Load More Button */}
-                <div className="mx-auto my-6 flex w-full max-w-lg justify-center">
-                  {hasMore ? (
-                    <Button
-                      variant="outline"
-                      disabled={loadingMore}
-                      onClick={() => getPosts(posts.length, limit)}
-                    >
-                      {loadingMore ? "Loading..." : "Load More"}
-                    </Button>
-                  ) : (
-                    posts.length > 0 && (
-                      <p className="text-sm text-muted-foreground">
-                        You've reached the end of the feed.
-                      </p>
-                    )
-                  )}
+                          <CardHeader className="flex gap-2">
+                            <div className="shrink-0">
+                              <img
+                                src={`http://localhost:8000${post.author?.image_path}`}
+                                alt={post.author?.username}
+                                className="w-15 h-15 rounded-full object-cover"
+                              />
+                            </div>
+                            <div className="flex flex-col justify-start">
+                              <CardTitle>
+                                <Button variant="link" className=" p-0">
+                                  <Link to={`/posts/${post.id}`}>
+                                    {post.title}
+                                  </Link>
+                                </Button>
+                              </CardTitle>
+                              <CardDescription className="line-clamp-2">
+                                {post.content}
+                              </CardDescription>
+                            </div>
+                          </CardHeader>
+                          <CardFooter className="flex justify-between">
+                            <div className="flex flex-col gap-1">
+                              <Link className="inline-block text-sm underline-offset-4 hover:underline font-bold">
+                                {post.author.username}
+                              </Link>
+                              <p className="text-xs text-muted-foreground">
+                                {new Date(
+                                  post.date_posted,
+                                ).toLocaleDateString()}
+                              </p>
+                            </div>
+                            <div className="flex gap-3 items-center">
+                              <Button
+                                type="button"
+                                variant="icon"
+                                onClick={() => setLike((prev) => !prev)}
+                              >
+                                {like ? (
+                                  <Heart className="text-xl stroke-1 fill-destructive stroke-destructive" />
+                                ) : (
+                                  <Heart className="text-xl stroke-1" />
+                                )}
+                              </Button>
+                              <Button type="button" variant="icon">
+                                <MessageCircleMore className="text-xl stroke-1" />
+                              </Button>
+                              <Button
+                                type="button"
+                                variant="icon"
+                                onClick={() => setDisLike((prev) => !prev)}
+                              >
+                                {dislike ? (
+                                  <ThumbsDown className="text-xl stroke-1 fill-secondary-foreground stroke-muted-foreground" />
+                                ) : (
+                                  <ThumbsDown className="text-xl stroke-1" />
+                                )}
+                              </Button>
+                              <Button type="button" variant="icon">
+                                <Send className="text-xl stroke-1" />
+                              </Button>
+                              <Button
+                                onClick={() => setBookmarked(true)}
+                                variant="icon"
+                              >
+                                {bookmarked ? (
+                                  <Bookmark className="text-xl stroke-1 fill-secondary-foreground stroke-muted-foreground" />
+                                ) : (
+                                  <Bookmark className="text-xl stroke-1" />
+                                )}
+                              </Button>
+                            </div>
+                          </CardFooter>
+                        </Card>
+                      );
+                    })}
+
+                    {/* Load More Button */}
+                    <div className="mx-auto my-6 flex w-full max-w-lg justify-center">
+                      {hasMore ? (
+                        <Button
+                          variant="outline"
+                          disabled={loadingMore}
+                          onClick={() => getPosts(posts.length, limit)}
+                        >
+                          {loadingMore ? "Loading..." : "Load More"}
+                        </Button>
+                      ) : (
+                        posts.length > 0 && (
+                          <p className="text-sm text-muted-foreground">
+                            You've reached the end of the feed.
+                          </p>
+                        )
+                      )}
+                    </div>
+                  </TabsContent>
+                  <TabsContent
+                    className="w-full flex flex-col gap-3"
+                    value="myPosts"
+                  >
+                    <MyPosts />
+                  </TabsContent>
+                  <TabsContent
+                    className="w-full flex flex-col gap-3"
+                    value="bookmarks"
+                  >
+                    <BookMarks />
+                  </TabsContent>
                 </div>
-              </TabsContent>
-              <TabsContent
-                className="w-full flex flex-col gap-3"
-                value="myPosts"
-              >
-                <MyPosts />
-              </TabsContent>
-              <TabsContent
-                className="w-full flex flex-col gap-3"
-                value="bookmarks"
-              >
-                <BookMarks />
-              </TabsContent>
+              </Tabs>
             </div>
-          </Tabs>
-        </>
+          ) : (
+            navigate("/login")
+          )}
+        </div>
       )}
     </div>
   );

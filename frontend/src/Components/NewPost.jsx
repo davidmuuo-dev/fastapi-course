@@ -4,6 +4,7 @@ import { getError } from "./utils/getError";
 //import Button from "./Button";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { Loader } from "@/components/motion/loader";
 import {
   Dialog,
   DialogClose,
@@ -23,7 +24,6 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { EditIcon } from "lucide-react";
 import { FileUpload } from "@/components/motion/file-upload";
 import {
   Select,
@@ -36,27 +36,32 @@ import {
 } from "@/components/ui/select";
 import { useCurrentUser } from "@/UserContext";
 import { useNavigate } from "react-router";
-export default function DataPopup({
-  setStateMessage,
-  setOpenMessageModal,
-  getPosts,
-  setState,
-}) {
+import AlertModal from "./AlertModal";
+import { EditIcon } from "lucide-react";
+import { usePostsContext } from "./utils/PostsContext.jsx";
+export default function DataPopup() {
   const newPost = useRef(null);
   const items = [
     { label: "Select a tag for your post.", value: null },
     { label: "Developers", value: "developers" },
     { label: "Cybersecurity", value: "cybersecurity" },
   ];
+  const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const { fetchUser } = useCurrentUser();
   const [fileItems, setFileItems] = useState([]);
   const [coverPhoto, setCoverPhoto] = useState(null); // Holds the actual File for your form submit
   const previewUrl = coverPhoto ? URL.createObjectURL(coverPhoto) : null;
   const [tags, setTags] = useState("");
-
+  const [openDialog, setOpenDialog] = useState(false);
+  const submitBtn = useRef(null);
+  const [errorMsg, setErrorMsg] = useState(null);
+  const { getPosts } = usePostsContext();
+  const [submitting, setSubmitting] = useState(false);
   async function handleSubmit(e) {
     e.preventDefault();
+    setErrorMsg(null); // Clear previous errors on retry
+    setSubmitting(true);
     const formData = new FormData(newPost.current);
     if (coverPhoto) {
       formData.set("coverphoto", coverPhoto);
@@ -66,25 +71,53 @@ export default function DataPopup({
     }
 
     try {
-      console.log([...formData.entries()]);
       const response = await mainApi.post("/posts", formData);
-      setStateMessage(`Post ${response.statusText} Succesfully`);
-      setOpenMessageModal(true);
-      setStateMessage("Login successful");
-      setState("basic");
-      fetchUser();
-      getPosts();
-      navigate("/posts");
+      if (response.status === 201) {
+        newPost.current?.reset();
+        setCoverPhoto(null);
+        setFileItems([]);
+        setTags("");
+        setOpenDialog(false);
+        setOpen(true);
+        fetchUser();
+        getPosts();
+        navigate("/posts");
+      } else if (response.status === 403 || response.status === 401) {
+        navigate("/login");
+      } else {
+        throw new Error("Failed to create post");
+      }
     } catch (error) {
-      getError(error);
+      if (error.response?.status === 401 || error.response?.status === 403) {
+        navigate("/login");
+        return;
+      }
+      const errorMessage = getError(error);
+      setErrorMsg(errorMessage);
+    } finally {
+      setSubmitting(false);
     }
   }
   return (
-    <>
-      <Dialog>
-        <DialogTrigger>
-          <Button variant="ghost">New Post</Button>
-        </DialogTrigger>
+    <div>
+      <AlertModal
+        variant="success"
+        open={open}
+        setOpen={setOpen}
+        alertTitle="Post Created Successfully"
+        alertDescription="Your post has been created successfully."
+      />
+      {errorMsg && (
+        <AlertModal
+          variant="destructive"
+          open={!!errorMsg}
+          setOpen={() => setErrorMsg(null)}
+          alertTitle="Failed to create post"
+          alertDescription={errorMsg}
+        />
+      )}
+      <Dialog open={openDialog} onOpenChange={setOpenDialog}>
+        <DialogTrigger render={<Button variant="ghost">New Post</Button>} />
         <DialogContent className="max-h-full overflow-scroll">
           <DialogHeader>
             <DialogTitle className="flex gap-1 items-center">
@@ -181,11 +214,25 @@ export default function DataPopup({
                 }
               />
 
-              <Button type="submit">Submit</Button>
+              <Button
+                ref={submitBtn}
+                type="submit"
+                disabled={submitting}
+                className="flex items-center gap-2"
+              >
+                Submit
+                {submitting && (
+                  <Loader
+                    variant="dots"
+                    size={20}
+                    className="text-primary-foreground"
+                  />
+                )}
+              </Button>
             </DialogFooter>
           </form>
         </DialogContent>
       </Dialog>
-    </>
+    </div>
   );
 }

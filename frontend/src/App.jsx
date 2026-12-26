@@ -1,6 +1,6 @@
 import "./App.css";
-import { useCallback, useEffect, useState } from "react";
-import { Routes, useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import { Routes } from "react-router";
 import { Route } from "react-router";
 //import Header from "./Components/Header.jsx";
 import Posts from "./Components/Posts.jsx";
@@ -10,13 +10,11 @@ import RequestMessage from "./Components/RequestMessage.jsx";
 import Register from "./Components/Register.jsx";
 import Login from "./Components/Login.jsx";
 import { useCurrentUser } from "./UserContext.jsx";
-import mainApi from "./APIs.jsx";
 import UserAccount from "./Components/UserAccount.jsx";
 import ForgotPassword from "./Components/ForgotPassword.jsx";
 import ResetPassword from "./Components/ResetPassword.jsx";
 import { useSuccessContext } from "./Components/utils/SuccessMessageContext.jsx";
 import LandingPage from "./Components/LandingPage";
-
 function App() {
   const {
     openMessageModal,
@@ -28,50 +26,6 @@ function App() {
   } = useSuccessContext();
   const [deleteModal, setDeleteModal] = useState(false);
   const { fetchUser } = useCurrentUser();
-  // In App.jsx (or whichever parent holds getPosts)
-  const [posts, setPosts] = useState([]);
-  // eslint-disable-next-line no-unused-vars
-  const [total, setTotal] = useState(0);
-  const [hasMore, setHasMore] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const navigate = useNavigate()
-  const getPosts = useCallback(async (skip = 0, limit = 10) => {
-    if (skip === 0) {
-      setLoading(true);
-    } else {
-      setLoadingMore(true);
-    }
-
-    try {
-      const response = await mainApi.get("/posts/", {
-        params: { skip, limit },
-      });
-      if (response.status === 403 || response.status === 401){
-        navigate('login')
-      }
-      if (skip === 0) {
-        setPosts(response.data.posts);
-      } else {
-        // Deduplicate by post.id in case React StrictMode fires twice in dev
-        setPosts((prev) => {
-          const existingIds = new Set(prev.map((p) => p.id));
-          const newPosts = response.data.posts.filter(
-            (p) => !existingIds.has(p.id),
-          );
-          return [...prev, ...newPosts];
-        });
-      }
-
-      setHasMore(response.data.has_more);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-      setLoadingMore(false);
-    }
-  }, []);
-
   useEffect(() => {
     fetchUser();
   }, [fetchUser]);
@@ -87,21 +41,7 @@ function App() {
       <Routes>
         <Route path="/" element={<LandingPage />}></Route>
 
-        <Route
-          path="/posts"
-          element={
-            <Posts
-              posts={posts}
-              setPosts={setPosts}
-              loading={loading}
-              setLoading={setLoading}
-              getPosts={getPosts}
-              total={total}
-              hasMore={hasMore}
-              loadingMore={loadingMore}
-            />
-          }
-        ></Route>
+        <Route path="/posts" element={<Posts />}></Route>
         <Route
           path="/register"
           element={
